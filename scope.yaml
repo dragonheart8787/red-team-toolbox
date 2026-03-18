@@ -1,0 +1,15 @@
+# 授權範圍設定
+# 未配置或 mode=none 時，框架僅以 dry-run / read-only 模式運行
+
+scope:
+  mode: none   # none | lab | research | pentest
+  targets: []
+  exclude: []
+  authorization_file: null
+  valid_until: null
+
+metadata:
+  project: "合法授權環境下的攻防學習框架"
+  purpose: "教育與研究"
+  operator: ""
+  created_at: ""

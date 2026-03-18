@@ -1,0 +1,220 @@
+{
+  "forms": [
+    {
+      "id": 1,
+      "action": "javascript:;",
+      "method": "post",
+      "enctype": "",
+      "inputs": [
+        {
+          "type": "hidden",
+          "name": "",
+          "id": "goodsData",
+          "placeholder": "",
+          "value": "{\"cloakUrl\":\"\",\"countCode\":\"100000\",\"ctyEcd\":\"10P464\",\"displayPrice\":249.0,\"fBdomainName\":\"faywqan.top\",\"goodsCcy\":\"NT$\",\"goodsCode\":\"10P464\",\"goodsName\":\"五重抗皺素顏霜\",\"goodsPecJson\":[{\"specName\":\"免運【超夯活動】買二送二（CP值超高） NT$998\",\"bannerPic\":\"\",\"id\":\"1943513784307982337\",\"sort\":0,\"specPrice\":998.0},{\"specName\":\"免運 【今日限定】買三送三 NT$1198\",\"bannerPic\":\"\",\"id\":\"1943513784307982338\",\"sort\":1,\"specPrice\":1198.0},{\"specName\":\"免運【老客回購最優惠】買四送四 NT$1398\",\"bannerPic\":\"\",\"id\":\"1943513784307982339\",\"sort\":2,\"specPrice\":1398.0},{\"specName\":\"免運【閨蜜合購最優惠】買五送五 NT$1598\",\"bannerPic\":\"\",\"id\":\"1943513784307982340\",\"sort\":3,\"specPrice\":1598.0}],\"goodsTitle\":\"【藍心湄推薦】五重抗皺素顏霜，榮登素顏界的天花板！脫口罩後必收「媽生霜」登場，一瓶頂五瓶，隔離、防曬、粉底液、妝前乳、保濕，五效合一，夏日必備這一瓶就夠了！\",\"lineAdr\":\"https://lin.ee/6nKZu2Mj\",\"messengerAdr\":\"https://m.me/61550486353509\",\"pageModel\":\"megrez\",\"prodType\":1}",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "",
+          "id": "lineService",
+          "placeholder": "",
+          "value": "https://lin.ee/6nKZu2Mj",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_name",
+          "id": "receiptName",
+          "placeholder": "請填寫您的姓名",
+          "value": "",
+          "required": "",
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_mobile",
+          "id": "phone",
+          "placeholder": "請填寫您的行動電話",
+          "value": "",
+          "required": "",
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "delivery",
+          "id": "delivery",
+          "placeholder": "",
+          "value": "1",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_zone_id",
+          "id": "county",
+          "placeholder": "請選擇縣市",
+          "value": "",
+          "required": "",
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_city_id",
+          "id": "district",
+          "placeholder": "請選擇地區",
+          "value": "",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "city_store",
+          "id": "shop",
+          "placeholder": "請選擇店鋪",
+          "value": "",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_address",
+          "id": "address-detail",
+          "placeholder": "請輸入街道地址，不用重複輸入縣市",
+          "value": "",
+          "required": "",
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "text",
+          "name": "shipping_address",
+          "id": "remark",
+          "placeholder": "留言您的特殊需求或者其它想要告訴我們的事情",
+          "value": "",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "link",
+          "id": "",
+          "placeholder": "",
+          "value": "39048",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "shipping_country_id",
+          "id": "",
+          "placeholder": "",
+          "value": "1",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "combo",
+          "id": "",
+          "placeholder": "",
+          "value": "【破盤嗨購】買二送三 5入組 NT$1198",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "combo_quantity",
+          "id": "",
+          "placeholder": "",
+          "value": "5",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "payment_code",
+          "id": "",
+          "placeholder": "",
+          "value": "cash_on_delivery",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        },
+        {
+          "type": "hidden",
+          "name": "shipping_method",
+          "id": "",
+          "placeholder": "",
+          "value": "宅配",
+          "required": false,
+          "disabled": false,
+          "readonly": false
+        }
+      ]
+    }
+  ],
+  "api_endpoints": [
+    ",\r\n        api_host: "
+  ],
+  "database_info": {
+    "connections": [],
+    "errors": [],
+    "configs": []
+  },
+  "config_files": [
+    {
+      "url": "https://faywqan.top/config.php",
+      "status": 200,
+      "size": 1671,
+      "content_preview": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <scr..."
+    },
+    {
+      "url": "https://faywqan.top/config.ini",
+      "status": 200,
+      "size": 1671,
+      "content_preview": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <scr..."
+    },
+    {
+      "url": "https://faywqan.top/config.json",
+      "status": 200,
+      "size": 1671,
+      "content_preview": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <scr..."
+    },
+    {
+      "url": "https://faywqan.top/config.xml",
+      "status": 200,
+      "size": 1671,
+      "content_preview": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <scr..."
+    }
+  ],
+  "technologies": {
+    "frameworks": [],
+    "languages": [
+      "Node.js",
+      "Java",
+      "Ruby",
+      "Go"
+    ],
+    "databases": [],
+    "servers": [
+      "cloudflare"
+    ],
+    "cms": []
+  }
+}

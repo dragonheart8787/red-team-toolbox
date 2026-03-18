@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BloodHound Path Candidates",
+  "type": "object",
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "string", "enum": ["shortest","lowest_observability","most_reliable"]},
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {"type": "string"},
+                "tool": {"type": "string"},
+                "evidence": {"type": "string"}
+              },
+              "required": ["action","tool","evidence"]
+            }
+          },
+          "rationale": {"type": "string"},
+          "estimated_duration": {"type": "string"}
+        },
+        "required": ["type","steps"]
+      }
+    }
+  },
+  "required": ["candidates"]
+}
+
+
+

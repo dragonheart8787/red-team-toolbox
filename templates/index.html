@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}滲透測試工具套件 - 首頁{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- 歡迎橫幅 -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card text-center">
+                <div class="card-body py-5">
+                    <h1 class="display-4 mb-4">
+                        <i class="fas fa-shield-alt text-danger"></i>
+                        滲透測試工具套件
+                    </h1>
+                    <p class="lead mb-4">
+                        專業的網站滲透、線上程式入侵和系統監控工具集合
+                    </p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="input-group mb-3">
+                                <input type="url" class="form-control form-control-lg" 
+                                       id="globalTarget" placeholder="輸入目標網址或IP (例如: https://example.com)">
+                                <button class="btn btn-primary btn-lg" type="button" id="quickScanBtn">
+                                    <i class="fas fa-search"></i> 快速掃描
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 工具分類 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <ul class="nav nav-pills justify-content-center" id="categoryTabs">
+                <li class="nav-item">
+                    <a class="nav-link active" data-category="all">
+                        <i class="fas fa-th"></i> 全部工具
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-category="basic">
+                        <i class="fas fa-play"></i> 基礎工具
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-category="web">
+                        <i class="fas fa-globe"></i> 網站滲透
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-category="advanced">
+                        <i class="fas fa-rocket"></i> 進階攻擊
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-category="monitor">
+                        <i class="fas fa-eye"></i> 監控分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-category="ultimate">
+                        <i class="fas fa-crown"></i> 終極工具
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 工具網格 -->
+    <div class="row" id="toolsGrid">
+        {% for tool_id, tool in tools.items() %}
+        <div class="col-lg-4 col-md-6 mb-4 tool-card" data-category="{{ tool.category }}">
+            <div class="card h-100 position-relative">
+                <!-- 分類標籤 -->
+                <span class="badge category-badge 
+                    {% if tool.category == 'basic' %}bg-info
+                    {% elif tool.category == 'web' %}bg-success
+                    {% elif tool.category == 'advanced' %}bg-warning
+                    {% elif tool.category == 'monitor' %}bg-primary
+                    {% elif tool.category == 'ultimate' %}bg-danger
+                    {% else %}bg-secondary{% endif %}">
+                    {{ tool.category|title }}
+                </span>
+                
+                <div class="card-body text-center">
+                    <div class="tool-icon">{{ tool.icon }}</div>
+                    <h5 class="card-title">{{ tool.name }}</h5>
+                    <p class="card-text">{{ tool.description }}</p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary run-tool-btn" 
+                                data-tool-id="{{ tool_id }}" 
+                                data-tool-name="{{ tool.name }}">
+                            <i class="fas fa-play"></i> 執行工具
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" 
+                                onclick="showToolDetails('{{ tool_id }}')">
+                            <i class="fas fa-info-circle"></i> 詳細資訊
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- 統計資訊 -->
+    <div class="row mt-5">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-tools fa-2x text-primary mb-2"></i>
+                    <h4 id="totalTools">{{ tools|length }}</h4>
+                    <p class="text-muted">可用工具</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-tasks fa-2x text-success mb-2"></i>
+                    <h4 id="runningTasks">0</h4>
+                    <p class="text-muted">運行中任務</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-2x text-info mb-2"></i>
+                    <h4 id="completedTasks">0</h4>
+                    <p class="text-muted">已完成任務</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                    <h4 id="errorTasks">0</h4>
+                    <p class="text-muted">錯誤任務</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 執行工具模態框 -->
+<div class="modal fade" id="runToolModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-play"></i> 執行工具: <span id="modalToolName"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="runToolForm">
+                    <div class="mb-3">
+                        <label for="targetInput" class="form-label">目標網址或IP</label>
+                        <input type="url" class="form-control" id="targetInput" 
+                               placeholder="https://example.com" required>
+                        <div class="form-text">請輸入完整的URL或IP地址</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">工具選項</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="deepScan" checked>
+                            <label class="form-check-label" for="deepScan">
+                                深度掃描
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="saveResults" checked>
+                            <label class="form-check-label" for="saveResults">
+                                保存結果
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="confirmRunTool">
+                    <i class="fas fa-play"></i> 開始執行
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 工具詳情模態框 -->
+<div class="modal fade" id="toolDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-info-circle"></i> 工具詳情
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="toolDetailsContent">
+                <!-- 工具詳情內容將通過JavaScript填充 -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 任務狀態提示 -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="taskToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            <strong class="me-auto">任務狀態</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="taskToastBody">
+            <!-- 任務狀態消息 -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    let currentToolId = null;
+    let activeTasks = new Set();
+    
+    // 分類過濾
+    $('#categoryTabs .nav-link').click(function(e) {
+        e.preventDefault();
+        
+        $('#categoryTabs .nav-link').removeClass('active');
+        $(this).addClass('active');
+        
+        const category = $(this).data('category');
+        filterTools(category);
+    });
+    
+    function filterTools(category) {
+        if (category === 'all') {
+            $('.tool-card').show();
+        } else {
+            $('.tool-card').hide();
+            $(`.tool-card[data-category="${category}"]`).show();
+        }
+    }
+    
+    // 執行工具按鈕點擊
+    $('.run-tool-btn').click(function() {
+        currentToolId = $(this).data('tool-id');
+        const toolName = $(this).data('tool-name');
+        
+        $('#modalToolName').text(toolName);
+        $('#targetInput').val($('#globalTarget').val());
+        $('#runToolModal').modal('show');
+    });
+    
+    // 快速掃描按鈕
+    $('#quickScanBtn').click(function() {
+        const target = $('#globalTarget').val();
+        if (!target) {
+            showToast('請輸入目標網址', 'warning');
+            return;
+        }
+        
+        // 使用網路偵察工具進行快速掃描
+        runTool('network_recon', target);
+    });
+    
+    // 確認執行工具
+    $('#confirmRunTool').click(function() {
+        const target = $('#targetInput').val();
+        
+        if (!target) {
+            showToast('請輸入目標網址', 'warning');
+            return;
+        }
+        
+        $('#runToolModal').modal('hide');
+        runTool(currentToolId, target);
+    });
+    
+    // 執行工具函數
+    function runTool(toolId, target) {
+        $.ajax({
+            url: '/api/run_tool',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                tool_id: toolId,
+                target: target
+            }),
+            success: function(response) {
+                const taskId = response.task_id;
+                activeTasks.add(taskId);
+                
+                showToast(response.message, 'success');
+                updateStatistics();
+                
+                // 開始監控任務狀態
+                monitorTask(taskId);
+            },
+            error: function(xhr) {
+                const error = xhr.responseJSON?.error || '執行失敗';
+                showToast(error, 'danger');
+            }
+        });
+    }
+    
+    // 監控任務狀態
+    function monitorTask(taskId) {
+        const checkStatus = () => {
+            $.ajax({
+                url: `/api/task_status/${taskId}`,
+                method: 'GET',
+                success: function(task) {
+                    if (task.status === 'completed') {
+                        activeTasks.delete(taskId);
+                        showToast(`工具 ${task.tool} 執行完成`, 'success');
+                        updateStatistics();
+                    } else if (task.status === 'error') {
+                        activeTasks.delete(taskId);
+                        showToast(`工具 ${task.tool} 執行失敗: ${task.error}`, 'danger');
+                        updateStatistics();
+                    } else if (task.status === 'running') {
+                        // 繼續監控
+                        setTimeout(checkStatus, 2000);
+                    }
+                },
+                error: function() {
+                    activeTasks.delete(taskId);
+                    updateStatistics();
+                }
+            });
+        };
+        
+        checkStatus();
+    }
+    
+    // 顯示工具詳情
+    window.showToolDetails = function(toolId) {
+        $.ajax({
+            url: '/api/tools',
+            method: 'GET',
+            success: function(tools) {
+                const tool = tools[toolId];
+                if (tool) {
+                    const content = `
+                        <div class="text-center mb-4">
+                            <div class="tool-icon">${tool.icon}</div>
+                            <h4>${tool.name}</h4>
+                        </div>
+                        <p><strong>描述：</strong>${tool.description}</p>
+                        <p><strong>模組：</strong>${tool.module}</p>
+                        <p><strong>分類：</strong>${tool.category}</p>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            此工具將對目標進行安全測試，請確保您有合法授權。
+                        </div>
+                    `;
+                    $('#toolDetailsContent').html(content);
+                    $('#toolDetailsModal').modal('show');
+                }
+            }
+        });
+    };
+    
+    // 更新統計資訊
+    function updateStatistics() {
+        $.ajax({
+            url: '/api/tasks',
+            method: 'GET',
+            success: function(tasks) {
+                const running = tasks.filter(t => t.status === 'running').length;
+                const completed = tasks.filter(t => t.status === 'completed').length;
+                const error = tasks.filter(t => t.status === 'error').length;
+                
+                $('#runningTasks').text(running);
+                $('#completedTasks').text(completed);
+                $('#errorTasks').text(error);
+            }
+        });
+    }
+    
+    // 顯示提示消息
+    function showToast(message, type = 'info') {
+        const iconMap = {
+            'success': 'fas fa-check-circle text-success',
+            'warning': 'fas fa-exclamation-triangle text-warning',
+            'danger': 'fas fa-times-circle text-danger',
+            'info': 'fas fa-info-circle text-primary'
+        };
+        
+        const icon = iconMap[type] || iconMap['info'];
+        
+        $('#taskToastBody').html(`<i class="${icon} me-2"></i>${message}`);
+        
+        const toast = new bootstrap.Toast(document.getElementById('taskToast'));
+        toast.show();
+    }
+    
+    // 定期更新統計資訊
+    setInterval(updateStatistics, 5000);
+    updateStatistics();
+});
+</script>
+{% endblock %}

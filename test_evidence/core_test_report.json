@@ -1,0 +1,21 @@
+{
+  "test_time": "2025-09-19T21:10:52.968191",
+  "total_tests": 13,
+  "passed_tests": 10,
+  "success_rate": 76.92307692307693,
+  "detailed_results": {
+    "合規守門員": false,
+    "證據包裝器": true,
+    "發現資料庫": true,
+    "智慧枚舉": true,
+    "字典智慧管理": true,
+    "攻擊路徑規劃": true,
+    "Exploit 建議引擎": true,
+    "演練儀表板": true,
+    "二進制分析": false,
+    "字串提取": true,
+    "熵值分析": false,
+    "OPSEC 功能": true,
+    "報告生成": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "description": "Stealthy operational profile. Prioritizes evasion over speed.",
+    "web_recon": {
+        "rate_limit": 2,
+        "jitter_ms": 1000,
+        "random_user_agent": true,
+        "timeout_s": 10
+    },
+    "network_scan": {
+        "nmap_timing_template": "T2",
+        "nmap_options": "-sS --scan-delay 500ms"
+    }
+}
+

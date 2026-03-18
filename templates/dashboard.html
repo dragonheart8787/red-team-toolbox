@@ -1,0 +1,617 @@
+{% extends "base.html" %}
+
+{% block title %}儀表板 - 滲透測試工具套件{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- 側邊欄 -->
+        <div class="col-md-3 col-lg-2">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-filter"></i> 篩選器</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">任務狀態</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="all">全部狀態</option>
+                            <option value="running">運行中</option>
+                            <option value="completed">已完成</option>
+                            <option value="error">錯誤</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">工具類型</label>
+                        <select class="form-select" id="toolFilter">
+                            <option value="all">全部工具</option>
+                            <option value="basic">基礎工具</option>
+                            <option value="web">網站滲透</option>
+                            <option value="advanced">進階攻擊</option>
+                            <option value="monitor">監控分析</option>
+                            <option value="ultimate">終極工具</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">時間範圍</label>
+                        <select class="form-select" id="timeFilter">
+                            <option value="all">全部時間</option>
+                            <option value="today">今天</option>
+                            <option value="week">本週</option>
+                            <option value="month">本月</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-outline-primary w-100" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> 刷新數據
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主要內容區 -->
+        <div class="col-md-9 col-lg-10">
+            <!-- 統計卡片 -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 id="totalTasksCount">0</h3>
+                                    <p class="text-muted mb-0">總任務數</p>
+                                </div>
+                                <i class="fas fa-tasks fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 id="runningTasksCount">0</h3>
+                                    <p class="text-muted mb-0">運行中</p>
+                                </div>
+                                <i class="fas fa-spinner fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 id="completedTasksCount">0</h3>
+                                    <p class="text-muted mb-0">已完成</p>
+                                </div>
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 id="errorTasksCount">0</h3>
+                                    <p class="text-muted mb-0">錯誤</p>
+                                </div>
+                                <i class="fas fa-exclamation-circle fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 實時任務監控 -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-chart-line"></i> 實時任務監控</h5>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-primary" id="autoRefreshBtn">
+                                    <i class="fas fa-play"></i> 自動刷新
+                                </button>
+                                <button type="button" class="btn btn-outline-danger" id="clearTasksBtn">
+                                    <i class="fas fa-trash"></i> 清空歷史
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover" id="tasksTable">
+                                    <thead>
+                                        <tr>
+                                            <th>任務ID</th>
+                                            <th>工具</th>
+                                            <th>目標</th>
+                                            <th>狀態</th>
+                                            <th>進度</th>
+                                            <th>開始時間</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tasksTableBody">
+                                        <!-- 任務數據將通過JavaScript填充 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 系統資源監控 -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-microchip"></i> 系統資源</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>CPU使用率</span>
+                                    <span id="cpuUsage">0%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" id="cpuProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>記憶體使用率</span>
+                                    <span id="memoryUsage">0%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" id="memoryProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>磁碟使用率</span>
+                                    <span id="diskUsage">0%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" id="diskProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-chart-pie"></i> 工具使用統計</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="toolUsageChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 任務詳情模態框 -->
+<div class="modal fade" id="taskDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-info-circle"></i> 任務詳情
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="taskDetailsContent">
+                <!-- 任務詳情內容 -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+                <button type="button" class="btn btn-primary" id="downloadResultsBtn">
+                    <i class="fas fa-download"></i> 下載結果
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+$(document).ready(function() {
+    let autoRefreshInterval = null;
+    let toolUsageChart = null;
+    let currentTaskId = null;
+    
+    // 初始化圖表
+    initializeCharts();
+    
+    // 載入數據
+    loadDashboardData();
+    
+    // 篩選器事件
+    $('#statusFilter, #toolFilter, #timeFilter').change(function() {
+        loadDashboardData();
+    });
+    
+    // 刷新按鈕
+    $('#refreshBtn').click(function() {
+        loadDashboardData();
+        updateSystemResources();
+    });
+    
+    // 自動刷新切換
+    $('#autoRefreshBtn').click(function() {
+        if (autoRefreshInterval) {
+            clearInterval(autoRefreshInterval);
+            autoRefreshInterval = null;
+            $(this).html('<i class="fas fa-play"></i> 自動刷新');
+            $(this).removeClass('btn-success').addClass('btn-outline-primary');
+        } else {
+            autoRefreshInterval = setInterval(() => {
+                loadDashboardData();
+                updateSystemResources();
+            }, 3000);
+            $(this).html('<i class="fas fa-pause"></i> 停止刷新');
+            $(this).removeClass('btn-outline-primary').addClass('btn-success');
+        }
+    });
+    
+    // 清空歷史
+    $('#clearTasksBtn').click(function() {
+        if (confirm('確定要清空所有任務歷史嗎？')) {
+            // 這裡應該調用API清空歷史
+            $('#tasksTableBody').empty();
+            updateStatistics([], []);
+        }
+    });
+    
+    function loadDashboardData() {
+        $.ajax({
+            url: '/api/tasks',
+            method: 'GET',
+            success: function(tasks) {
+                const filteredTasks = filterTasks(tasks);
+                updateTasksTable(filteredTasks);
+                updateStatistics(tasks, filteredTasks);
+                updateToolUsageChart(tasks);
+            },
+            error: function() {
+                console.error('Failed to load dashboard data');
+            }
+        });
+    }
+    
+    function filterTasks(tasks) {
+        const statusFilter = $('#statusFilter').val();
+        const toolFilter = $('#toolFilter').val();
+        const timeFilter = $('#timeFilter').val();
+        
+        return tasks.filter(task => {
+            // 狀態篩選
+            if (statusFilter !== 'all' && task.status !== statusFilter) {
+                return false;
+            }
+            
+            // 工具類型篩選
+            if (toolFilter !== 'all') {
+                // 這裡需要工具分類映射
+                const toolCategory = getToolCategory(task.tool);
+                if (toolCategory !== toolFilter) {
+                    return false;
+                }
+            }
+            
+            // 時間篩選
+            if (timeFilter !== 'all') {
+                const taskDate = new Date(task.start_time);
+                const now = new Date();
+                
+                switch (timeFilter) {
+                    case 'today':
+                        if (taskDate.toDateString() !== now.toDateString()) {
+                            return false;
+                        }
+                        break;
+                    case 'week':
+                        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        if (taskDate < weekAgo) {
+                            return false;
+                        }
+                        break;
+                    case 'month':
+                        const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        if (taskDate < monthAgo) {
+                            return false;
+                        }
+                        break;
+                }
+            }
+            
+            return true;
+        });
+    }
+    
+    function updateTasksTable(tasks) {
+        const tbody = $('#tasksTableBody');
+        tbody.empty();
+        
+        tasks.forEach(task => {
+            const statusBadge = getStatusBadge(task.status);
+            const progressBar = getProgressBar(task);
+            const startTime = new Date(task.start_time).toLocaleString('zh-TW');
+            
+            const row = `
+                <tr>
+                    <td><code>${task.task_id}</code></td>
+                    <td>
+                        <span class="badge bg-secondary">${task.tool_name}</span>
+                    </td>
+                    <td>
+                        <small class="text-muted">${task.target}</small>
+                    </td>
+                    <td>${statusBadge}</td>
+                    <td>${progressBar}</td>
+                    <td><small>${startTime}</small></td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-primary btn-sm view-details-btn" 
+                                    data-task-id="${task.task_id}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${task.status === 'completed' ? 
+                                `<button class="btn btn-outline-success btn-sm download-btn" 
+                                         data-task-id="${task.task_id}">
+                                    <i class="fas fa-download"></i>
+                                </button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+        
+        // 綁定事件
+        $('.view-details-btn').click(function() {
+            const taskId = $(this).data('task-id');
+            showTaskDetails(taskId);
+        });
+        
+        $('.download-btn').click(function() {
+            const taskId = $(this).data('task-id');
+            downloadResults(taskId);
+        });
+    }
+    
+    function updateStatistics(allTasks, filteredTasks) {
+        const total = allTasks.length;
+        const running = allTasks.filter(t => t.status === 'running').length;
+        const completed = allTasks.filter(t => t.status === 'completed').length;
+        const error = allTasks.filter(t => t.status === 'error').length;
+        
+        $('#totalTasksCount').text(total);
+        $('#runningTasksCount').text(running);
+        $('#completedTasksCount').text(completed);
+        $('#errorTasksCount').text(error);
+    }
+    
+    function updateSystemResources() {
+        // 模擬系統資源數據
+        const cpu = Math.random() * 100;
+        const memory = Math.random() * 100;
+        const disk = Math.random() * 100;
+        
+        $('#cpuUsage').text(cpu.toFixed(1) + '%');
+        $('#cpuProgressBar').css('width', cpu + '%');
+        
+        $('#memoryUsage').text(memory.toFixed(1) + '%');
+        $('#memoryProgressBar').css('width', memory + '%');
+        
+        $('#diskUsage').text(disk.toFixed(1) + '%');
+        $('#diskProgressBar').css('width', disk + '%');
+    }
+    
+    function initializeCharts() {
+        const ctx = document.getElementById('toolUsageChart').getContext('2d');
+        toolUsageChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['網路偵察', '網站滲透', '進階攻擊', '監控分析', '其他'],
+                datasets: [{
+                    data: [0, 0, 0, 0, 0],
+                    backgroundColor: [
+                        '#e94560',
+                        '#f39c12',
+                        '#2ecc71',
+                        '#3498db',
+                        '#9b59b6'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#ffffff'
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateToolUsageChart(tasks) {
+        const toolCategories = {
+            'basic': 0,
+            'web': 0,
+            'advanced': 0,
+            'monitor': 0,
+            'other': 0
+        };
+        
+        tasks.forEach(task => {
+            const category = getToolCategory(task.tool);
+            if (toolCategories.hasOwnProperty(category)) {
+                toolCategories[category]++;
+            } else {
+                toolCategories['other']++;
+            }
+        });
+        
+        toolUsageChart.data.datasets[0].data = [
+            toolCategories['basic'],
+            toolCategories['web'],
+            toolCategories['advanced'],
+            toolCategories['monitor'],
+            toolCategories['other']
+        ];
+        toolUsageChart.update();
+    }
+    
+    function getToolCategory(toolId) {
+        const categoryMap = {
+            'network_recon': 'basic',
+            'advanced_scanner': 'basic',
+            'web_pentest': 'web',
+            'web_shell_controller': 'web',
+            'comprehensive_pentest': 'advanced',
+            'advanced_attack_chain': 'advanced',
+            'data_exfiltration': 'advanced',
+            'lateral_movement': 'advanced',
+            'post_exploitation': 'advanced',
+            'advanced_monitor': 'monitor',
+            'advanced_process_monitor': 'monitor',
+            'threat_analyzer': 'monitor'
+        };
+        
+        return categoryMap[toolId] || 'other';
+    }
+    
+    function getStatusBadge(status) {
+        const badges = {
+            'running': '<span class="badge bg-warning"><i class="fas fa-spinner fa-spin"></i> 運行中</span>',
+            'completed': '<span class="badge bg-success"><i class="fas fa-check"></i> 已完成</span>',
+            'error': '<span class="badge bg-danger"><i class="fas fa-times"></i> 錯誤</span>'
+        };
+        
+        return badges[status] || '<span class="badge bg-secondary">未知</span>';
+    }
+    
+    function getProgressBar(task) {
+        if (task.status === 'running') {
+            const progress = task.progress || 0;
+            return `
+                <div class="progress" style="height: 20px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         style="width: ${progress}%">${progress}%</div>
+                </div>
+            `;
+        } else if (task.status === 'completed') {
+            return '<div class="progress" style="height: 20px;"><div class="progress-bar bg-success" style="width: 100%">100%</div></div>';
+        } else {
+            return '<div class="progress" style="height: 20px;"><div class="progress-bar bg-danger" style="width: 100%">失敗</div></div>';
+        }
+    }
+    
+    function showTaskDetails(taskId) {
+        currentTaskId = taskId;
+        
+        $.ajax({
+            url: `/api/task_status/${taskId}`,
+            method: 'GET',
+            success: function(task) {
+                const content = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>基本信息</h6>
+                            <table class="table table-sm table-dark">
+                                <tr><td>任務ID</td><td><code>${task.task_id}</code></td></tr>
+                                <tr><td>工具</td><td>${task.tool}</td></tr>
+                                <tr><td>目標</td><td>${task.target}</td></tr>
+                                <tr><td>狀態</td><td>${getStatusBadge(task.status)}</td></tr>
+                                <tr><td>開始時間</td><td>${new Date(task.start_time).toLocaleString('zh-TW')}</td></tr>
+                                ${task.end_time ? `<tr><td>結束時間</td><td>${new Date(task.end_time).toLocaleString('zh-TW')}</td></tr>` : ''}
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>執行詳情</h6>
+                            ${task.status === 'running' ? `
+                                <div class="mb-3">
+                                    <label class="form-label">進度</label>
+                                    ${getProgressBar(task)}
+                                </div>
+                            ` : ''}
+                            ${task.error ? `
+                                <div class="alert alert-danger">
+                                    <strong>錯誤信息：</strong><br>
+                                    ${task.error}
+                                </div>
+                            ` : ''}
+                            ${task.results ? `
+                                <div class="alert alert-success">
+                                    <strong>執行結果：</strong><br>
+                                    <pre><code>${JSON.stringify(task.results, null, 2)}</code></pre>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                $('#taskDetailsContent').html(content);
+                $('#taskDetailsModal').modal('show');
+            },
+            error: function() {
+                alert('無法載入任務詳情');
+            }
+        });
+    }
+    
+    function downloadResults(taskId) {
+        $.ajax({
+            url: `/api/results/${taskId}`,
+            method: 'GET',
+            success: function(results) {
+                const dataStr = JSON.stringify(results, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `task_${taskId}_results.json`;
+                link.click();
+            },
+            error: function() {
+                alert('無法下載結果');
+            }
+        });
+    }
+    
+    // 定期更新
+    setInterval(() => {
+        if (!autoRefreshInterval) {
+            updateSystemResources();
+        }
+    }, 5000);
+    
+    // 初始更新
+    updateSystemResources();
+});
+</script>
+{% endblock %}

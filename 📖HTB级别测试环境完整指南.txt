@@ -1,0 +1,487 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║         📖 HTB级别测试环境完整指南                         ║
+║         Complete HTB-Level Testing Guide                  ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+
+🎯 什么是HTB级别测试环境？
+═══════════════════════════════════════════════════════════════
+
+HTB级别环境的特点：
+  ✅ 真实世界的漏洞场景
+  ✅ 多步骤渗透链
+  ✅ 需要枚举和侦察
+  ✅ 包含提权挑战
+  ✅ 类似OSCP/HTB的难度
+  ✅ 有官方或社区认证
+
+与入门环境（如DVWA）的区别：
+  ❌ DVWA：每个漏洞独立，有明确提示
+  ✅ HTB级别：需要自己发现漏洞，多步骤利用
+
+
+🚀 快速开始
+═══════════════════════════════════════════════════════════════
+
+方法1：使用安装器（推荐）
+  双击: 🎓启动高级测试环境.bat
+  
+方法2：命令行
+  python 高级测试环境安装器.py
+
+
+🏆 推荐环境分类
+═══════════════════════════════════════════════════════════════
+
+【级别1】入门HTB风格 ⭐⭐
+─────────────────────────────────────────────────────────────
+环境：
+  • Kioptrix Level 1
+  • Basic Pentesting 1
+
+特点：
+  • 相对简单的利用链
+  • 清晰的攻击路径
+  • 适合HTB新手
+
+时间：2-4小时
+
+
+【级别2】中级HTB风格 ⭐⭐⭐
+─────────────────────────────────────────────────────────────
+环境：
+  • Mr-Robot: 1
+  • PwnLab: init
+  • Stapler: 1
+
+特点：
+  • 需要仔细枚举
+  • 多个攻击向量
+  • 中等提权难度
+
+时间：4-8小时
+
+
+【级别3】高级HTB风格 ⭐⭐⭐⭐
+─────────────────────────────────────────────────────────────
+环境：
+  • SickOs: 1.2
+  • LordOfTheRoot
+  • Brainpan: 1
+
+特点：
+  • 需要深度枚举
+  • 复杂利用链
+  • 困难提权场景
+
+时间：8-12小时
+
+
+【级别4】OSCP风格 ⭐⭐⭐⭐⭐
+─────────────────────────────────────────────────────────────
+环境：
+  • Metasploitable 3
+  • Proving Grounds Practice
+  • HTB Retired Boxes
+
+特点：
+  • 企业级场景
+  • 多种攻击路径
+  • 真实漏洞链
+
+时间：12-24小时
+
+
+🎓 官方认证平台对比
+═══════════════════════════════════════════════════════════════
+
+【HackTheBox】⭐⭐⭐⭐⭐
+├─ 认证：CPTS (Certified Penetration Testing Specialist)
+├─ 价格：免费 + VIP €10/月
+├─ 环境：200+ 真实靶机
+├─ 难度：⭐⭐⭐⭐⭐
+├─ 适合：中级到高级
+└─ 特色：Active机器每周更新，Pro Labs模拟真实企业
+
+【TryHackMe】⭐⭐⭐⭐
+├─ 认证：THM 官方证书
+├─ 价格：免费 + Premium $10/月
+├─ 环境：800+ 学习房间
+├─ 难度：⭐⭐⭐
+├─ 适合：初学者到中级
+└─ 特色：结构化学习路径，非常适合新手
+
+【Offensive Security Proving Grounds】⭐⭐⭐⭐⭐
+├─ 认证：OffSec官方（OSCP备考）
+├─ 价格：$19/月
+├─ 环境：100+ OSCP风格靶机
+├─ 难度：⭐⭐⭐⭐⭐
+├─ 适合：OSCP备考
+└─ 特色：最接近真实OSCP考试，官方WriteUp
+
+【PentesterLab】⭐⭐⭐⭐
+├─ 认证：专业认证
+├─ 价格：免费 + Pro $20/月
+├─ 环境：专注Web安全
+├─ 难度：⭐⭐⭐⭐
+├─ 适合：Web安全专家
+└─ 特色：深入的Web漏洞讲解
+
+【VulnHub】⭐⭐⭐⭐
+├─ 认证：社区认证
+├─ 价格：完全免费
+├─ 环境：500+ 本地靶机
+├─ 难度：⭐到⭐⭐⭐⭐⭐
+├─ 适合：所有级别
+└─ 特色：完全离线，无需注册
+
+
+📦 推荐的HTB级别靶机清单
+═══════════════════════════════════════════════════════════════
+
+【Web渗透专项】
+─────────────────────────────────────────────────────────────
+1. Mr-Robot: 1
+   • 难度：⭐⭐⭐
+   • 漏洞：WordPress、文件包含、SUID
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/mr-robot-1,151/
+
+2. PwnLab: init
+   • 难度：⭐⭐⭐
+   • 漏洞：文件包含、SQL注入、提权
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/pwnlab-init,158/
+
+3. Stapler: 1
+   • 难度：⭐⭐⭐
+   • 漏洞：多服务、WordPress、提权
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/stapler-1,150/
+
+
+【Linux提权专项】
+─────────────────────────────────────────────────────────────
+1. SickOs: 1.2
+   • 难度：⭐⭐⭐⭐
+   • 特点：Cron任务、提权、反弹Shell
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/sickos-12,144/
+
+2. Lord Of The Root
+   • 难度：⭐⭐⭐⭐
+   • 特点：复杂提权、内核漏洞
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/lord-of-the-root-101,129/
+
+
+【缓冲区溢出专项】
+─────────────────────────────────────────────────────────────
+1. Brainpan: 1
+   • 难度：⭐⭐⭐⭐⭐
+   • 特点：经典BOF、Windows风格
+   • 来源：VulnHub
+   • 下载：https://www.vulnhub.com/entry/brainpan-1,51/
+
+2. SLMail (本地搭建)
+   • 难度：⭐⭐⭐⭐
+   • 特点：OSCP经典BOF练习
+
+
+【完整渗透链】
+─────────────────────────────────────────────────────────────
+1. Metasploitable 3
+   • 难度：⭐⭐⭐⭐
+   • 特点：Windows + Linux、企业场景
+   • 来源：Rapid7官方
+   • 下载：https://github.com/rapid7/metasploitable3
+
+2. HackLAB: Vulnix
+   • 难度：⭐⭐⭐⭐
+   • 特点：NFS、LDAP、真实服务
+   • 来源：VulnHub
+
+
+🔧 环境配置指南
+═══════════════════════════════════════════════════════════════
+
+【方案1】VirtualBox本地实验室
+─────────────────────────────────────────────────────────────
+
+第1步：安装 VirtualBox
+  1. 下载：https://www.virtualbox.org/
+  2. 安装最新版本
+  3. 安装 Extension Pack
+
+第2步：创建网络
+  1. VirtualBox → 工具 → 网络管理器
+  2. 创建 Host-Only 网络
+  3. 网段：192.168.56.0/24
+  4. 禁用 DHCP
+
+第3步：下载靶机
+  1. 访问 VulnHub.com
+  2. 下载推荐靶机 (.ova)
+  3. 存储到统一目录
+
+第4步：导入虚拟机
+  1. VirtualBox → 文件 → 导入虚拟电脑
+  2. 选择 .ova 文件
+  3. 配置资源（推荐2GB RAM）
+  4. 导入
+
+第5步：配置网络
+  1. 选择虚拟机 → 设置 → 网络
+  2. 网卡1：Host-Only
+  3. 选择之前创建的网络
+  4. 保存
+
+第6步：启动测试
+  1. 启动靶机
+  2. 在主机中使用 crto_red_team_assistant.py
+  3. 扫描 192.168.56.0/24 网段
+  4. 开始渗透！
+
+
+【方案2】VMware Workstation
+─────────────────────────────────────────────────────────────
+
+步骤类似VirtualBox，但：
+  • 使用 VMware 的 Host-Only 网络
+  • .ova 文件可以直接导入
+  • 性能通常更好
+
+
+【方案3】在线平台
+─────────────────────────────────────────────────────────────
+
+优点：
+  ✅ 无需本地配置
+  ✅ 随时随地访问
+  ✅ 官方认证
+  ✅ 社区支持
+
+缺点：
+  ❌ 需要网络连接
+  ❌ 可能需要付费
+  ❌ 有时间限制
+
+
+🎯 学习路线推荐
+═══════════════════════════════════════════════════════════════
+
+【路线1】HTB新手到专家（12周）
+─────────────────────────────────────────────────────────────
+
+Week 1-2: TryHackMe入门路径
+  • Complete Beginner Path
+  • Linux Fundamentals
+  • Web Fundamentals
+
+Week 3-4: 简单VulnHub靶机
+  • Kioptrix Level 1
+  • Basic Pentesting 1
+  • Beebox
+
+Week 5-8: 中等难度靶机
+  • Mr-Robot: 1
+  • PwnLab: init
+  • Stapler: 1
+  • SickOs: 1.2
+
+Week 9-10: HackTheBox Easy Boxes
+  • Lame
+  • Legacy
+  • Blue
+  • Jerry
+
+Week 11-12: HTB Medium Boxes
+  • Beep
+  • Optimum
+  • Cronos
+
+
+【路线2】OSCP备考（16周）
+─────────────────────────────────────────────────────────────
+
+Month 1: 基础巩固
+  • TryHackMe OSCP Prep
+  • Kioptrix系列 (1-5)
+  • 基础Linux/Windows提权
+
+Month 2: Web渗透
+  • DVWA完整练习
+  • Mr-Robot: 1
+  • PwnLab: init
+  • Stapler: 1
+
+Month 3: 提权专项
+  • SickOs: 1.2
+  • Lord Of The Root
+  • Privilege Escalation靶机
+
+Month 4: 缓冲区溢出
+  • Brainpan: 1
+  • SLMail练习
+  • OSCP BOF专项
+
+Proving Grounds Practice：
+  • 每周3-5个靶机
+  • 模拟考试环境
+  • 练习报告撰写
+
+
+【路线3】专业渗透测试师（持续）
+─────────────────────────────────────────────────────────────
+
+阶段1: HTB Active Machines
+  • 每周至少1个
+  • 不看WriteUp独立完成
+  • 记录详细笔记
+
+阶段2: Pro Labs
+  • RastaLabs
+  • Offshore
+  • Cybernetics
+
+阶段3: 真实项目
+  • Bug Bounty
+  • Penetration Testing Jobs
+  • CTF竞赛
+
+
+💻 使用 crto_red_team_assistant.py 测试
+═══════════════════════════════════════════════════════════════
+
+完整流程：
+
+第1步：启动靶机
+  在 VirtualBox 中启动目标虚拟机
+
+第2步：获取IP
+  方法1: 在靶机上运行 ip addr
+  方法2: 使用 nmap 扫描网段
+  方法3: 检查VirtualBox DHCP分配
+
+第3步：运行工具
+  python crto_red_team_assistant.py
+
+第4步：选择本地测试
+  选择: 15
+
+第5步：自定义目标
+  选择: C (自定义目标)
+  输入: [靶机IP]
+
+第6步：选择测试模式
+  • 模式1: 快速扫描（信息收集）
+  • 模式2: 完整攻击（自动化）
+  • 模式3: Web扫描（Web专项）
+
+第7步：分析结果
+  • 查看生成的报告
+  • 手动验证发现
+  • 进行深入利用
+
+
+📚 学习资源
+═══════════════════════════════════════════════════════════════
+
+【官方文档】
+  • HTB Academy: https://academy.hackthebox.com/
+  • TryHackMe Rooms: https://tryhackme.com/
+  • OffSec Learning: https://www.offensive-security.com/
+
+【社区WriteUp】
+  • HTB WriteUps: https://0xdf.gitlab.io/
+  • VulnHub WriteUps: https://rana-khalil.gitbook.io/
+  • IppSec Videos: https://youtube.com/c/ippsec
+
+【工具使用】
+  • PayloadsAllTheThings: https://github.com/swisskyrepo/PayloadsAllTheThings
+  • GTFOBins: https://gtfobins.github.io/
+  • HackTricks: https://book.hacktricks.xyz/
+
+【渗透笔记】
+  • OSCP备考笔记: https://github.com/0x4D31/awesome-oscp
+  • Red Team Notes: https://github.com/yeyintminthuhtut/Awesome-Red-Teaming
+
+
+🎓 认证对比
+═══════════════════════════════════════════════════════════════
+
+【OSCP】Offensive Security Certified Professional
+  • 机构：Offensive Security
+  • 难度：⭐⭐⭐⭐⭐
+  • 时间：24小时考试 + 24小时报告
+  • 价格：$1,499 (含90天实验室)
+  • 认可度：⭐⭐⭐⭐⭐ 业界标准
+
+【CPTS】Certified Penetration Testing Specialist
+  • 机构：HackTheBox
+  • 难度：⭐⭐⭐⭐
+  • 时间：10天考试
+  • 价格：$210
+  • 认可度：⭐⭐⭐⭐ 快速提升
+
+【CEH】Certified Ethical Hacker
+  • 机构：EC-Council
+  • 难度：⭐⭐⭐
+  • 时间：4小时考试
+  • 价格：$1,199
+  • 认可度：⭐⭐⭐ 入门级
+
+【PNPT】Practical Network Penetration Tester
+  • 机构：TCM Security
+  • 难度：⭐⭐⭐⭐
+  • 时间：5天考试
+  • 价格：$399
+  • 认可度：⭐⭐⭐⭐ 性价比高
+
+
+⚠️ 重要提示
+═══════════════════════════════════════════════════════════════
+
+合法性：
+  ✅ 仅在授权环境测试
+  ✅ VulnHub靶机完全合法
+  ✅ HTB/THM有使用条款
+  ❌ 不要攻击真实系统
+
+学习建议：
+  ✅ 从简单开始，逐步提高
+  ✅ 独立思考，不要立即看WriteUp
+  ✅ 记录详细笔记
+  ✅ 理解原理，不要只会用工具
+
+时间管理：
+  ✅ 每天至少2小时
+  ✅ 周末集中练习
+  ✅ 坚持12周以上
+
+心态调整：
+  ✅ 遇到困难很正常
+  ✅ 枚举是关键
+  ✅ Try Harder!
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 立即开始！
+═══════════════════════════════════════════════════════════════
+
+1. 双击: 🎓启动高级测试环境.bat
+2. 选择适合的环境
+3. 下载并配置
+4. 开始你的HTB之旅！
+
+Try Harder! 💪
+
+═══════════════════════════════════════════════════════════════
+
+版本: v1.0
+日期: 2025-10-19
+状态: ✅ 可用
+

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-09-19T23:51:07.580198",
+  "modules": {
+    "ctf_attack_simulation": {
+      "name": "CTF攻擊模擬系統",
+      "available": true,
+      "initialization": true,
+      "message": "CTF/CROT攻擊模擬已啟動"
+    },
+    "ctf_challenge_generator": {
+      "name": "CTF挑戰生成器",
+      "available": true,
+      "initialization": true,
+      "message": "初始化成功"
+    },
+    "ctf_competition_manager": {
+      "name": "CTF競賽管理系統",
+      "available": true,
+      "initialization": true,
+      "message": "競賽創建成功"
+    }
+  },
+  "summary": {
+    "overall_success": true,
+    "module_success_rate": 100.0
+  }
+}

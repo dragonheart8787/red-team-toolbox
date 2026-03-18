@@ -1,0 +1,144 @@
+{
+  "discovery_timestamp": "2025-08-02T14:45:11.350185",
+  "total_targets_discovered": 15,
+  "total_targets_attacked": 15,
+  "successful_attacks": 1,
+  "total_vulnerabilities_found": 0,
+  "discovered_urls": [
+    "http://3.18.255.247",
+    "http://23.192.228.80",
+    "http://23.215.0.138",
+    "http://151.101.130.165",
+    "http://151.101.66.165",
+    "https://192.168.1.1",
+    "http://96.7.128.198",
+    "http://34.224.149.186",
+    "http://23.215.0.136",
+    "http://151.101.2.165",
+    "http://127.0.0.1",
+    "http://192.168.1.193",
+    "http://96.7.128.175",
+    "http://23.192.228.84",
+    "http://151.101.194.165"
+  ],
+  "attack_results": {
+    "http://3.18.255.247": {
+      "target_url": "http://3.18.255.247",
+      "attack_time": "2025-08-02T14:44:13.636135",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://23.192.228.80": {
+      "target_url": "http://23.192.228.80",
+      "attack_time": "2025-08-02T14:44:17.706941",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://23.215.0.138": {
+      "target_url": "http://23.215.0.138",
+      "attack_time": "2025-08-02T14:44:19.792582",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://151.101.130.165": {
+      "target_url": "http://151.101.130.165",
+      "attack_time": "2025-08-02T14:44:22.901174",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://151.101.66.165": {
+      "target_url": "http://151.101.66.165",
+      "attack_time": "2025-08-02T14:44:24.870383",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "https://192.168.1.1": {
+      "target_url": "https://192.168.1.1",
+      "attack_time": "2025-08-02T14:44:26.509314",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://96.7.128.198": {
+      "target_url": "http://96.7.128.198",
+      "attack_time": "2025-08-02T14:44:28.967178",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://34.224.149.186": {
+      "target_url": "http://34.224.149.186",
+      "attack_time": "2025-08-02T14:44:40.062751",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://23.215.0.136": {
+      "target_url": "http://23.215.0.136",
+      "attack_time": "2025-08-02T14:44:43.727689",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://151.101.2.165": {
+      "target_url": "http://151.101.2.165",
+      "attack_time": "2025-08-02T14:44:46.038092",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://127.0.0.1": {
+      "target_url": "http://127.0.0.1",
+      "attack_time": "2025-08-02T14:44:47.904305",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://192.168.1.193": {
+      "target_url": "http://192.168.1.193",
+      "attack_time": "2025-08-02T14:44:52.587934",
+      "vulnerabilities": [],
+      "extracted_data": {
+        "page_title": "",
+        "server_info": "Unknown",
+        "content_length": 3857,
+        "emails": [],
+        "phones": [],
+        "potential_api_keys": [
+          "yH5BAEAAAAALAAAAAABAAEAAAIBRAA7Mzk3NDA0MzU5"
+        ]
+      },
+      "success": true
+    },
+    "http://96.7.128.175": {
+      "target_url": "http://96.7.128.175",
+      "attack_time": "2025-08-02T14:44:54.474500",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://23.192.228.84": {
+      "target_url": "http://23.192.228.84",
+      "attack_time": "2025-08-02T14:45:06.463758",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://151.101.194.165": {
+      "target_url": "http://151.101.194.165",
+      "attack_time": "2025-08-02T14:45:08.514682",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    }
+  },
+  "summary": {
+    "success_rate": "1/15",
+    "vulnerability_rate": "0/15"
+  }
+}

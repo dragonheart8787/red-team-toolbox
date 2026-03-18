@@ -1,0 +1,8 @@
+{
+  "mode": "ctf",
+  "rate_limit": {"rps": 80, "burst": 160, "jitter": "10-40%"},
+  "forbid": [],
+  "scope": "single_target"
+}
+
+

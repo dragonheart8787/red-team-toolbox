@@ -1,0 +1,86 @@
+╔════════════════════════════════════════════════════════════╗
+║     Kali Linux 內建工具 - 使用說明                         ║
+║     Built-in Kali Tools - User Guide                       ║
+╚════════════════════════════════════════════════════════════╝
+
+【功能說明】
+本框架已整合 Kali Linux 工具環境，無需單獨安裝 Kali 即可使用
+nmap、nikto、sqlmap、gobuster、hydra 等 600+ 滲透工具。
+
+【三種執行模式】（自動選擇最佳）
+  1. WSL2 Kali  - 推薦，與主機共享網路，掃描 192.168.56.x 無問題
+  2. Docker Kali - 內建容器，需 Docker Desktop
+  3. 本機工具   - 若已安裝 nmap 等於 PATH
+
+【快速開始】
+
+  1. 檢查環境：
+     python kali_orchestrator.py status
+
+  2. 執行 Nmap：
+     python kali_orchestrator.py run nmap -sV -sC 192.168.56.101
+
+  3. 執行 Nikto：
+     python kali_orchestrator.py run nikto -h http://192.168.56.101
+
+  4. 或使用圖形選單：
+     雙擊 啟動Kali工具.bat
+
+【安裝 WSL2 Kali】（推薦，一次安裝永久使用）
+
+  以管理員身份開啟 PowerShell，執行：
+    wsl --install -d kali-linux
+
+  或從 Microsoft Store 搜尋「Kali Linux」安裝。
+
+  安裝完成後重啟電腦即可。
+
+【使用 Docker Kali】
+
+  1. 確保 Docker Desktop 已啟動
+  2. 首次執行工具時會自動下載並啟動 Kali 容器
+  3. 約 3-5 分鐘完成工具安裝（僅首次）
+
+  進階：使用預建映像（更快）
+    docker-compose -f docker-compose.kali.yml build
+    docker-compose -f docker-compose.kali.yml up -d
+
+【常用工具範例】
+
+  Nmap 主機發現：
+    python kali_orchestrator.py run nmap -sn 192.168.56.0/24
+
+  Nmap 完整掃描：
+    python kali_orchestrator.py run nmap -p- -sV -sC 192.168.56.101
+
+  Nikto Web 掃描：
+    python kali_orchestrator.py run nikto -h http://192.168.56.101
+
+  Gobuster 目錄爆破：
+    python kali_orchestrator.py run gobuster dir -u http://192.168.56.101 -w /usr/share/wordlists/dirb/common.txt
+
+  SQLMap 注入測試：
+    python kali_orchestrator.py run sqlmap -u "http://192.168.56.101/page?id=1" --batch
+
+  Hydra SSH 爆破：
+    python kali_orchestrator.py run hydra -l root -P /usr/share/wordlists/rockyou.txt 192.168.56.101 ssh
+
+【工具清單】
+
+  執行 python kali_orchestrator.py list 查看完整清單。
+
+  主要包含：nmap, nikto, sqlmap, gobuster, dirb, hydra, whatweb,
+  masscan, amass, subfinder, hashcat, john, binwalk, searchsploit 等。
+
+【故障排除】
+
+  Q: 提示「無法執行工具」？
+  A: 請安裝 WSL Kali 或確保 Docker Desktop 已啟動。
+
+  Q: Docker 掃描不到 192.168.56.x？
+  A: Docker 容器網路受限，建議使用 WSL2 Kali。
+
+  Q: 工具找不到？
+  A: 使用官方映像時，首次會自動安裝常用工具。若需更多工具，
+     可進入容器：docker exec -it sickos_kali_tools bash
+     然後 apt install <工具名>

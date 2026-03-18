@@ -1,0 +1,716 @@
+{% extends "base.html" %}
+
+{% block title %}測試結果 - 滲透測試工具套件{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- 頁面標題 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h2><i class="fas fa-chart-line text-primary"></i> 測試結果分析</h2>
+                    <p class="text-muted">查看和分析所有滲透測試結果</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結果統計 -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bug fa-3x text-danger mb-3"></i>
+                    <h3 id="totalVulnerabilities">0</h3>
+                    <p class="text-muted">發現漏洞</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                    <h3 id="highRiskCount">0</h3>
+                    <p class="text-muted">高風險</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-shield-alt fa-3x text-info mb-3"></i>
+                    <h3 id="mediumRiskCount">0</h3>
+                    <p class="text-muted">中風險</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h3 id="lowRiskCount">0</h3>
+                    <p class="text-muted">低風險</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 篩選和搜索 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-search"></i> 篩選結果</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="form-label">風險等級</label>
+                            <select class="form-select" id="riskFilter">
+                                <option value="all">全部風險</option>
+                                <option value="high">高風險</option>
+                                <option value="medium">中風險</option>
+                                <option value="low">低風險</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">漏洞類型</label>
+                            <select class="form-select" id="typeFilter">
+                                <option value="all">全部類型</option>
+                                <option value="sql_injection">SQL注入</option>
+                                <option value="xss">跨站腳本</option>
+                                <option value="csrf">跨站請求偽造</option>
+                                <option value="lfi">本地文件包含</option>
+                                <option value="rfi">遠程文件包含</option>
+                                <option value="directory_traversal">目錄遍歷</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">測試工具</label>
+                            <select class="form-select" id="toolFilter">
+                                <option value="all">全部工具</option>
+                                <option value="network_recon">網路偵察</option>
+                                <option value="web_pentest">網站滲透</option>
+                                <option value="advanced_attack_chain">高級攻擊鏈</option>
+                                <option value="comprehensive_pentest">綜合滲透</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">搜索</label>
+                            <input type="text" class="form-control" id="searchInput" placeholder="搜索目標或描述...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結果列表 -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5><i class="fas fa-list"></i> 測試結果</h5>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary btn-sm" id="exportBtn">
+                            <i class="fas fa-download"></i> 匯出報告
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" id="refreshResultsBtn">
+                            <i class="fas fa-sync-alt"></i> 刷新
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover" id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>目標</th>
+                                    <th>工具</th>
+                                    <th>漏洞類型</th>
+                                    <th>風險等級</th>
+                                    <th>描述</th>
+                                    <th>發現時間</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <!-- 結果數據將通過JavaScript填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 風險分析圖表 -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-pie"></i> 風險等級分布</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="riskDistributionChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-bar"></i> 漏洞類型統計</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="vulnerabilityTypesChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 漏洞詳情模態框 -->
+<div class="modal fade" id="vulnerabilityDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-bug"></i> 漏洞詳情
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="vulnerabilityDetailsContent">
+                <!-- 漏洞詳情內容 -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+                <button type="button" class="btn btn-primary" id="generateReportBtn">
+                    <i class="fas fa-file-alt"></i> 生成報告
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 修復建議模態框 -->
+<div class="modal fade" id="fixSuggestionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-tools"></i> 修復建議
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="fixSuggestionsContent">
+                <!-- 修復建議內容 -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+                <button type="button" class="btn btn-success" id="markAsFixedBtn">
+                    <i class="fas fa-check"></i> 標記為已修復
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+$(document).ready(function() {
+    let allResults = [];
+    let riskChart = null;
+    let vulnerabilityChart = null;
+    let currentVulnerability = null;
+    
+    // 初始化圖表
+    initializeCharts();
+    
+    // 載入結果數據
+    loadResults();
+    
+    // 篩選器事件
+    $('#riskFilter, #typeFilter, #toolFilter').change(function() {
+        filterResults();
+    });
+    
+    // 搜索事件
+    $('#searchInput').on('input', function() {
+        filterResults();
+    });
+    
+    // 刷新按鈕
+    $('#refreshResultsBtn').click(function() {
+        loadResults();
+    });
+    
+    // 匯出按鈕
+    $('#exportBtn').click(function() {
+        exportResults();
+    });
+    
+    function loadResults() {
+        // 模擬載入測試結果數據
+        $.ajax({
+            url: '/api/tasks',
+            method: 'GET',
+            success: function(tasks) {
+                allResults = generateMockResults(tasks);
+                updateResultsDisplay();
+                updateStatistics();
+                updateCharts();
+            },
+            error: function() {
+                console.error('Failed to load results');
+            }
+        });
+    }
+    
+    function generateMockResults(tasks) {
+        const results = [];
+        const vulnerabilityTypes = ['sql_injection', 'xss', 'csrf', 'lfi', 'rfi', 'directory_traversal'];
+        const riskLevels = ['high', 'medium', 'low'];
+        
+        tasks.filter(task => task.status === 'completed').forEach(task => {
+            // 為每個完成的任務生成一些模擬漏洞
+            const numVulns = Math.floor(Math.random() * 5) + 1;
+            
+            for (let i = 0; i < numVulns; i++) {
+                const vulnType = vulnerabilityTypes[Math.floor(Math.random() * vulnerabilityTypes.length)];
+                const riskLevel = riskLevels[Math.floor(Math.random() * riskLevels.length)];
+                
+                results.push({
+                    id: `vuln_${results.length + 1}`,
+                    target: task.target,
+                    tool: task.tool,
+                    tool_name: task.tool_name,
+                    vulnerability_type: vulnType,
+                    risk_level: riskLevel,
+                    description: getVulnerabilityDescription(vulnType),
+                    details: getVulnerabilityDetails(vulnType, riskLevel),
+                    discovered_at: task.start_time,
+                    status: 'open'
+                });
+            }
+        });
+        
+        return results;
+    }
+    
+    function getVulnerabilityDescription(type) {
+        const descriptions = {
+            'sql_injection': 'SQL注入漏洞 - 可能導致數據庫信息洩露',
+            'xss': '跨站腳本攻擊 - 可能導致用戶會話劫持',
+            'csrf': '跨站請求偽造 - 可能導致未授權操作',
+            'lfi': '本地文件包含 - 可能導致敏感文件讀取',
+            'rfi': '遠程文件包含 - 可能導致遠程代碼執行',
+            'directory_traversal': '目錄遍歷 - 可能導致系統文件訪問'
+        };
+        
+        return descriptions[type] || '未知漏洞類型';
+    }
+    
+    function getVulnerabilityDetails(type, risk) {
+        return {
+            impact: risk === 'high' ? '嚴重影響' : risk === 'medium' ? '中等影響' : '輕微影響',
+            exploitability: risk === 'high' ? '容易利用' : risk === 'medium' ? '需要技巧' : '困難利用',
+            recommendation: getFixRecommendation(type),
+            cvss_score: risk === 'high' ? '8.5' : risk === 'medium' ? '5.5' : '2.5'
+        };
+    }
+    
+    function getFixRecommendation(type) {
+        const recommendations = {
+            'sql_injection': '使用參數化查詢，驗證輸入數據',
+            'xss': '對用戶輸入進行HTML編碼，使用內容安全策略',
+            'csrf': '實施CSRF令牌，驗證Referer標頭',
+            'lfi': '限制文件訪問路徑，驗證文件名',
+            'rfi': '禁用遠程文件包含，驗證URL',
+            'directory_traversal': '規範化路徑，限制訪問範圍'
+        };
+        
+        return recommendations[type] || '請諮詢安全專家';
+    }
+    
+    function filterResults() {
+        const riskFilter = $('#riskFilter').val();
+        const typeFilter = $('#typeFilter').val();
+        const toolFilter = $('#toolFilter').val();
+        const searchTerm = $('#searchInput').val().toLowerCase();
+        
+        const filteredResults = allResults.filter(result => {
+            if (riskFilter !== 'all' && result.risk_level !== riskFilter) return false;
+            if (typeFilter !== 'all' && result.vulnerability_type !== typeFilter) return false;
+            if (toolFilter !== 'all' && result.tool !== toolFilter) return false;
+            if (searchTerm && !result.target.toLowerCase().includes(searchTerm) && 
+                !result.description.toLowerCase().includes(searchTerm)) return false;
+            
+            return true;
+        });
+        
+        updateResultsTable(filteredResults);
+    }
+    
+    function updateResultsDisplay() {
+        updateResultsTable(allResults);
+    }
+    
+    function updateResultsTable(results) {
+        const tbody = $('#resultsTableBody');
+        tbody.empty();
+        
+        results.forEach(result => {
+            const riskBadge = getRiskBadge(result.risk_level);
+            const typeBadge = getTypeBadge(result.vulnerability_type);
+            const discoveredTime = new Date(result.discovered_at).toLocaleString('zh-TW');
+            
+            const row = `
+                <tr>
+                    <td>
+                        <small class="text-muted">${result.target}</small>
+                    </td>
+                    <td>
+                        <span class="badge bg-secondary">${result.tool_name}</span>
+                    </td>
+                    <td>${typeBadge}</td>
+                    <td>${riskBadge}</td>
+                    <td>
+                        <small>${result.description}</small>
+                    </td>
+                    <td>
+                        <small>${discoveredTime}</small>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-primary btn-sm view-details-btn" 
+                                    data-result-id="${result.id}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm fix-suggestions-btn" 
+                                    data-result-id="${result.id}">
+                                <i class="fas fa-tools"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+        
+        // 綁定事件
+        $('.view-details-btn').click(function() {
+            const resultId = $(this).data('result-id');
+            showVulnerabilityDetails(resultId);
+        });
+        
+        $('.fix-suggestions-btn').click(function() {
+            const resultId = $(this).data('result-id');
+            showFixSuggestions(resultId);
+        });
+    }
+    
+    function updateStatistics() {
+        const total = allResults.length;
+        const high = allResults.filter(r => r.risk_level === 'high').length;
+        const medium = allResults.filter(r => r.risk_level === 'medium').length;
+        const low = allResults.filter(r => r.risk_level === 'low').length;
+        
+        $('#totalVulnerabilities').text(total);
+        $('#highRiskCount').text(high);
+        $('#mediumRiskCount').text(medium);
+        $('#lowRiskCount').text(low);
+    }
+    
+    function initializeCharts() {
+        // 風險分布圖表
+        const riskCtx = document.getElementById('riskDistributionChart').getContext('2d');
+        riskChart = new Chart(riskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['高風險', '中風險', '低風險'],
+                datasets: [{
+                    data: [0, 0, 0],
+                    backgroundColor: ['#e74c3c', '#f39c12', '#2ecc71']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#ffffff' }
+                    }
+                }
+            }
+        });
+        
+        // 漏洞類型圖表
+        const vulnCtx = document.getElementById('vulnerabilityTypesChart').getContext('2d');
+        vulnerabilityChart = new Chart(vulnCtx, {
+            type: 'bar',
+            data: {
+                labels: ['SQL注入', 'XSS', 'CSRF', 'LFI', 'RFI', '目錄遍歷'],
+                datasets: [{
+                    label: '漏洞數量',
+                    data: [0, 0, 0, 0, 0, 0],
+                    backgroundColor: '#3498db'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#ffffff' }
+                    },
+                    x: {
+                        ticks: { color: '#ffffff' }
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateCharts() {
+        // 更新風險分布圖表
+        const high = allResults.filter(r => r.risk_level === 'high').length;
+        const medium = allResults.filter(r => r.risk_level === 'medium').length;
+        const low = allResults.filter(r => r.risk_level === 'low').length;
+        
+        riskChart.data.datasets[0].data = [high, medium, low];
+        riskChart.update();
+        
+        // 更新漏洞類型圖表
+        const typeCounts = {
+            'sql_injection': 0,
+            'xss': 0,
+            'csrf': 0,
+            'lfi': 0,
+            'rfi': 0,
+            'directory_traversal': 0
+        };
+        
+        allResults.forEach(result => {
+            if (typeCounts.hasOwnProperty(result.vulnerability_type)) {
+                typeCounts[result.vulnerability_type]++;
+            }
+        });
+        
+        vulnerabilityChart.data.datasets[0].data = [
+            typeCounts['sql_injection'],
+            typeCounts['xss'],
+            typeCounts['csrf'],
+            typeCounts['lfi'],
+            typeCounts['rfi'],
+            typeCounts['directory_traversal']
+        ];
+        vulnerabilityChart.update();
+    }
+    
+    function getRiskBadge(risk) {
+        const badges = {
+            'high': '<span class="badge bg-danger"><i class="fas fa-exclamation-triangle"></i> 高風險</span>',
+            'medium': '<span class="badge bg-warning"><i class="fas fa-exclamation-circle"></i> 中風險</span>',
+            'low': '<span class="badge bg-success"><i class="fas fa-info-circle"></i> 低風險</span>'
+        };
+        
+        return badges[risk] || '<span class="badge bg-secondary">未知</span>';
+    }
+    
+    function getTypeBadge(type) {
+        const types = {
+            'sql_injection': '<span class="badge bg-danger">SQL注入</span>',
+            'xss': '<span class="badge bg-warning">XSS</span>',
+            'csrf': '<span class="badge bg-info">CSRF</span>',
+            'lfi': '<span class="badge bg-primary">LFI</span>',
+            'rfi': '<span class="badge bg-secondary">RFI</span>',
+            'directory_traversal': '<span class="badge bg-dark">目錄遍歷</span>'
+        };
+        
+        return types[type] || '<span class="badge bg-secondary">未知</span>';
+    }
+    
+    function showVulnerabilityDetails(resultId) {
+        const result = allResults.find(r => r.id === resultId);
+        if (!result) return;
+        
+        currentVulnerability = result;
+        
+        const content = `
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>基本信息</h6>
+                    <table class="table table-sm table-dark">
+                        <tr><td>目標</td><td>${result.target}</td></tr>
+                        <tr><td>漏洞類型</td><td>${getTypeBadge(result.vulnerability_type)}</td></tr>
+                        <tr><td>風險等級</td><td>${getRiskBadge(result.risk_level)}</td></tr>
+                        <tr><td>CVSS評分</td><td><span class="badge bg-info">${result.details.cvss_score}</span></td></tr>
+                        <tr><td>發現時間</td><td>${new Date(result.discovered_at).toLocaleString('zh-TW')}</td></tr>
+                        <tr><td>發現工具</td><td>${result.tool_name}</td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h6>詳細信息</h6>
+                    <div class="mb-3">
+                        <strong>描述：</strong><br>
+                        ${result.description}
+                    </div>
+                    <div class="mb-3">
+                        <strong>影響程度：</strong><br>
+                        <span class="badge bg-warning">${result.details.impact}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>利用難度：</strong><br>
+                        <span class="badge bg-info">${result.details.exploitability}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="alert alert-warning">
+                        <strong><i class="fas fa-exclamation-triangle"></i> 修復建議：</strong><br>
+                        ${result.details.recommendation}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        $('#vulnerabilityDetailsContent').html(content);
+        $('#vulnerabilityDetailsModal').modal('show');
+    }
+    
+    function showFixSuggestions(resultId) {
+        const result = allResults.find(r => r.id === resultId);
+        if (!result) return;
+        
+        currentVulnerability = result;
+        
+        const suggestions = getDetailedFixSuggestions(result.vulnerability_type);
+        
+        const content = `
+            <div class="alert alert-info">
+                <strong><i class="fas fa-info-circle"></i> 漏洞：</strong>
+                ${result.description}
+            </div>
+            
+            <h6>詳細修復步驟：</h6>
+            <ol>
+                ${suggestions.steps.map(step => `<li>${step}</li>`).join('')}
+            </ol>
+            
+            <h6>代碼示例：</h6>
+            <pre><code>${suggestions.code_example}</code></pre>
+            
+            <h6>相關資源：</h6>
+            <ul>
+                ${suggestions.resources.map(resource => `<li><a href="${resource.url}" target="_blank">${resource.title}</a></li>`).join('')}
+            </ul>
+        `;
+        
+        $('#fixSuggestionsContent').html(content);
+        $('#fixSuggestionsModal').modal('show');
+    }
+    
+    function getDetailedFixSuggestions(type) {
+        const suggestions = {
+            'sql_injection': {
+                steps: [
+                    '使用參數化查詢或預處理語句',
+                    '對所有用戶輸入進行嚴格驗證',
+                    '實施最小權限原則',
+                    '定期更新數據庫軟件'
+                ],
+                code_example: `// 安全的參數化查詢示例
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->execute([$user_id]);`,
+                resources: [
+                    { title: 'OWASP SQL注入防護', url: 'https://owasp.org/www-community/attacks/SQL_Injection' },
+                    { title: '參數化查詢指南', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html' }
+                ]
+            },
+            'xss': {
+                steps: [
+                    '對所有用戶輸入進行HTML編碼',
+                    '實施內容安全策略(CSP)',
+                    '使用HTTP-only Cookie',
+                    '驗證和過濾輸入數據'
+                ],
+                code_example: `// HTML編碼示例
+function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, function(match) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[match];
+    });
+}`,
+                resources: [
+                    { title: 'OWASP XSS防護', url: 'https://owasp.org/www-community/attacks/xss/' },
+                    { title: 'CSP指南', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' }
+                ]
+            }
+        };
+        
+        return suggestions[type] || {
+            steps: ['請諮詢安全專家獲取詳細修復建議'],
+            code_example: '// 請根據具體情況實施修復措施',
+            resources: [{ title: '安全最佳實踐', url: 'https://owasp.org/' }]
+        };
+    }
+    
+    function exportResults() {
+        const exportData = {
+            export_time: new Date().toISOString(),
+            total_vulnerabilities: allResults.length,
+            risk_summary: {
+                high: allResults.filter(r => r.risk_level === 'high').length,
+                medium: allResults.filter(r => r.risk_level === 'medium').length,
+                low: allResults.filter(r => r.risk_level === 'low').length
+            },
+            vulnerabilities: allResults
+        };
+        
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+        
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `penetration_test_results_${new Date().getTime()}.json`;
+        link.click();
+    }
+    
+    // 標記為已修復
+    $('#markAsFixedBtn').click(function() {
+        if (currentVulnerability) {
+            currentVulnerability.status = 'fixed';
+            $('#fixSuggestionsModal').modal('hide');
+            
+            // 顯示成功消息
+            const toast = `
+                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                    <div class="toast show" role="alert">
+                        <div class="toast-header">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong class="me-auto">修復狀態</strong>
+                        </div>
+                        <div class="toast-body">
+                            漏洞已標記為已修復
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('body').append(toast);
+            
+            setTimeout(() => {
+                $('.toast').remove();
+            }, 3000);
+        }
+    });
+});
+</script>
+{% endblock %}

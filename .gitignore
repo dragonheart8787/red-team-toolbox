@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# 本地設定（若有敏感 scope 可取消註解）
+# scope.yaml
+
+# 執行產出
+audit_logs/
+功能測試報告/
+*.docx
+artifacts/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 系統
+.DS_Store
+Thumbs.db

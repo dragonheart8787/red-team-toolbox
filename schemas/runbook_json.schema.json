@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Runbook JSON Export",
+  "type": "object",
+  "properties": {
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "goal": {"type": "string"},
+          "command": {"type": "string"},
+          "evidence_ref": {"type": "string"},
+          "mitre_id": {"type": "string"},
+          "key_findings": {"type": "array", "items": {"type": "string"}},
+          "next_actions": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["goal","command","evidence_ref","mitre_id"]
+      }
+    }
+  },
+  "required": ["steps"]
+}
+
+
+

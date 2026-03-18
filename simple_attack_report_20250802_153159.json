@@ -1,0 +1,135 @@
+{
+  "attack_timestamp": "2025-08-02T15:31:59.026859",
+  "total_targets": 3,
+  "successful_attacks": 2,
+  "total_vulnerabilities": 1,
+  "total_emails_extracted": 0,
+  "total_phones_extracted": 0,
+  "total_sensitive_files": 13,
+  "attack_results": {
+    "https://192.168.1.1": {
+      "target": "https://192.168.1.1",
+      "attack_time": "2025-08-02T15:31:53.077334",
+      "vulnerabilities": [],
+      "extracted_data": {},
+      "success": false
+    },
+    "http://192.168.1.153": {
+      "target": "http://192.168.1.153",
+      "attack_time": "2025-08-02T15:31:54.839712",
+      "vulnerabilities": [
+        {
+          "type": "Directory Traversal",
+          "path": "/etc/passwd",
+          "url": "http://192.168.1.153/etc/passwd"
+        }
+      ],
+      "extracted_data": {
+        "title": "",
+        "emails": [],
+        "phones": [],
+        "sensitive_files": [
+          {
+            "path": "/config.php",
+            "url": "http://192.168.1.153/config.php",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/config.ini",
+            "url": "http://192.168.1.153/config.ini",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/database.php",
+            "url": "http://192.168.1.153/database.php",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/wp-config.php",
+            "url": "http://192.168.1.153/wp-config.php",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/.env",
+            "url": "http://192.168.1.153/.env",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/backup.sql",
+            "url": "http://192.168.1.153/backup.sql",
+            "size": 3861,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/admin",
+            "url": "http://192.168.1.153/admin",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/admin.php",
+            "url": "http://192.168.1.153/admin.php",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/login.php",
+            "url": "http://192.168.1.153/login.php",
+            "size": 3861,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/.git/config",
+            "url": "http://192.168.1.153/.git/config",
+            "size": 3861,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/.svn/entries",
+            "url": "http://192.168.1.153/.svn/entries",
+            "size": 3861,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/phpinfo.php",
+            "url": "http://192.168.1.153/phpinfo.php",
+            "size": 3857,
+            "content_type": "text/html"
+          },
+          {
+            "path": "/info.php",
+            "url": "http://192.168.1.153/info.php",
+            "size": 3861,
+            "content_type": "text/html"
+          }
+        ]
+      },
+      "success": true,
+      "status_code": 200,
+      "server": "Unknown"
+    },
+    "http://192.168.1.193": {
+      "target": "http://192.168.1.193",
+      "attack_time": "2025-08-02T15:31:57.205200",
+      "vulnerabilities": [],
+      "extracted_data": {
+        "title": "",
+        "emails": [],
+        "phones": [],
+        "sensitive_files": []
+      },
+      "success": true,
+      "status_code": 200,
+      "server": "Unknown"
+    }
+  },
+  "summary": {
+    "success_rate": "2/3",
+    "vulnerability_rate": "1/3"
+  }
+}

@@ -1,0 +1,48 @@
+╔════════════════════════════════════════════════════════════╗
+║     完整功能測試 - 使用說明                               ║
+╚════════════════════════════════════════════════════════════╝
+
+【執行方式】
+
+  1. 雙擊「測試全部功能.bat」
+     - 自動執行全部測試
+     - 完成後可選擇開啟報告資料夾
+
+  2. 命令列執行：
+     python test_all_features.py          # 完整測試（含報告生成）
+     python test_all_features.py --quick  # 快速測試（略過報告生成）
+
+
+【測試項目】
+
+  1. 模組導入：simple_manual_test、no_vm_scan、simple_auto_scan、
+              kali_orchestrator、generate_report
+
+  2. SickOs 掃描：各掃描模組 --help 是否正常
+
+  3. Kali 編排器：status、list 命令
+
+  4. CRTO AI 助手：show、schema、payload、evasion、loot、recon
+
+  5. 報告生成：generate_report 模組與 Word 報告輸出
+
+  6. CRTO 核心類：NetworkScanner、WebAnalyzer 等 8 個類
+
+  7. 輔助模組：evidence writer、validators
+
+  8. 關鍵檔案：BAT、Python、說明文件是否存在
+
+
+【報告輸出】
+
+  報告存放於「功能測試報告」資料夾：
+
+  • 功能測試結果_YYYYMMDD_HHMMSS.json  - 機器可讀
+  • 功能測試報告_YYYYMMDD_HHMMSS.md    - 人類可讀 Markdown
+
+
+【失敗項目說明】
+
+  • generate_report 失敗：執行 pip install python-docx
+  • CRTO 核心模組失敗：檢查 crto_red_team_assistant.py 語法
+  • CRTO CLI 失敗：通常因核心模組無法載入

@@ -1,0 +1,8 @@
+{
+  "mode": "prolab",
+  "rate_limit": {"rps": 20, "burst": 40, "jitter": "10-30%"},
+  "forbid": [],
+  "scope": "/24"
+}
+
+

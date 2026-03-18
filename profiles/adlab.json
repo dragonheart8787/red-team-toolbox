@@ -1,0 +1,8 @@
+{
+  "mode": "adlab",
+  "rate_limit": {"rps": 8, "burst": 16, "jitter": "5-20%"},
+  "forbid": ["nuke_scan"],
+  "scope": "lab_defined"
+}
+
+

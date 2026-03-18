@@ -1,0 +1,121 @@
+{
+  "target_url": "http://localhost",
+  "attack_timestamp": "2025-08-02T16:57:08.153044",
+  "stealth_mode": true,
+  "bypass_results": {
+    "target": "http://localhost",
+    "bypass_techniques": [
+      {
+        "technique": "Protocol Tunneling",
+        "success": false,
+        "details": [
+          "HTTP隧道失敗: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000231CF987C50>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。'))"
+        ]
+      },
+      {
+        "technique": "Packet Fragmentation",
+        "success": false,
+        "details": [
+          "數據包分片失敗: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000231CF99DB10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。'))"
+        ]
+      },
+      {
+        "technique": "Timing Evasion",
+        "success": false,
+        "details": [
+          "時間隱身失敗: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000231CF99F350>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。'))"
+        ]
+      },
+      {
+        "technique": "Decoy Scanning",
+        "success": false,
+        "details": []
+      }
+    ],
+    "success": false
+  },
+  "attack_results": {
+    "target": "http://localhost",
+    "attack_methods": [
+      {
+        "method": "Zero-Day Exploits",
+        "success": true,
+        "details": [
+          "零日漏洞 CVE-2024-XXXX 檢測完成",
+          "零日漏洞 CVE-2024-YYYY 檢測完成",
+          "零日漏洞 CVE-2024-ZZZZ 檢測完成"
+        ]
+      },
+      {
+        "method": "Supply Chain Attacks",
+        "success": true,
+        "details": [
+          "供應鏈攻擊 npm_package_compromise 模擬完成",
+          "供應鏈攻擊 docker_image_poisoning 模擬完成",
+          "供應鏈攻擊 git_repository_injection 模擬完成"
+        ]
+      },
+      {
+        "method": "Side Channel Attacks",
+        "success": true,
+        "details": [
+          "側信道攻擊 timing_attack 模擬完成",
+          "側信道攻擊 power_analysis 模擬完成",
+          "側信道攻擊 cache_attack 模擬完成",
+          "側信道攻擊 electromagnetic_emission 模擬完成"
+        ]
+      },
+      {
+        "method": "Cryptographic Attacks",
+        "success": true,
+        "details": [
+          "密碼學攻擊 padding_oracle 模擬完成",
+          "密碼學攻擊 chosen_plaintext 模擬完成",
+          "密碼學攻擊 known_plaintext 模擬完成",
+          "密碼學攻擊 differential_cryptanalysis 模擬完成"
+        ]
+      }
+    ],
+    "success": false
+  },
+  "exfiltration_results": {
+    "target": "http://localhost",
+    "exfiltration_methods": [
+      {
+        "method": "DNS Tunneling",
+        "success": true,
+        "details": [
+          "DNS隧道 data.attacker.com 測試完成",
+          "DNS隧道 exfil.attacker.com 測試完成",
+          "DNS隧道 tunnel.attacker.com 測試完成"
+        ]
+      },
+      {
+        "method": "HTTP Tunneling",
+        "success": false,
+        "details": [
+          "HTTP隧道失敗: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x00000231CF99CC10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。'))"
+        ]
+      },
+      {
+        "method": "Steganography",
+        "success": true,
+        "details": [
+          "隱寫術 image_steganography 測試完成",
+          "隱寫術 audio_steganography 測試完成",
+          "隱寫術 video_steganography 測試完成",
+          "隱寫術 text_steganography 測試完成"
+        ]
+      }
+    ],
+    "success": false
+  },
+  "summary": {
+    "successful_bypasses": 0,
+    "successful_attacks": 4,
+    "successful_exfiltrations": 2,
+    "total_bypass_techniques": 4,
+    "total_attack_methods": 4,
+    "total_exfiltration_methods": 3
+  }
+}

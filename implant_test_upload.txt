@@ -1,0 +1,214 @@
+# 基礎依賴
+colorama>=0.4.6
+rich>=13.0.0
+requests>=2.31.0
+psutil>=5.9.0
+pyfiglet>=1.0.0
+
+# 網路和安全工具
+scapy>=2.5.0
+python-nmap>=0.7.1
+paramiko>=3.3.1
+cryptography>=41.0.0
+pycryptodome>=3.19.0
+
+# Web安全工具
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+selenium>=4.15.0
+requests-html>=0.23.0
+urllib3>=2.0.0
+
+# 密碼破解和加密
+hashlib2>=1.0.0
+bcrypt>=4.0.0
+passlib>=1.7.4
+
+# 資料處理和分析
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# 網路枚舉和掃描
+dnspython>=2.4.0
+python-whois>=0.8.0
+shodan>=1.29.0
+censys>=2.2.0
+
+# 雲端和容器安全
+boto3>=1.34.0
+azure-mgmt-security>=5.0.0
+google-cloud-security>=1.0.0
+kubernetes>=28.0.0
+docker>=6.1.0
+
+# 滲透測試工具
+impacket>=0.11.0
+bloodhound>=1.3.0
+crackmapexec>=5.5.0
+responder>=3.1.0
+mitm6>=1.0.0
+
+# 程式碼安全
+semgrep>=1.40.0
+bandit>=1.7.0
+safety>=2.3.0
+trufflehog>=3.0.0
+gitleaks>=8.0.0
+
+# 漏洞掃描
+nuclei>=0.0.1
+vulners>=1.5.0
+osv>=0.0.1
+
+# 本地AI模型和機器學習
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+chromadb>=0.4.0
+langchain>=0.1.0
+transformers>=4.35.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0
+torch>=2.1.0
+torchvision>=0.16.0
+
+# 機器學習和異常偵測
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+pyod>=1.1.0
+
+# 自然語言處理
+spacy>=3.7.0
+nltk>=3.8.0
+textblob>=0.17.0
+
+# 資料視覺化和報告
+plotly>=5.17.0
+altair>=5.0.0
+bokeh>=3.2.0
+reportlab>=4.0.0
+weasyprint>=60.0
+
+# 系統和進程管理
+psutil>=5.9.0
+pywin32>=306; sys_platform == "win32"
+pypiwin32>=223; sys_platform == "win32"
+
+# 檔案和二進位分析
+pefile>=2023.2.7
+capstone>=4.0.2
+yara-python>=4.3.0
+pefile2>=2023.2.7
+
+# 網路協議分析
+pypcap>=1.2.3
+dpkt>=1.9.8
+pyshark>=0.6.0
+
+# 資料庫連接
+pymongo>=4.5.0
+redis>=5.0.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# API和Web框架
+flask>=3.0.0
+fastapi>=0.104.0
+uvicorn>=0.24.0
+aiohttp>=3.9.0
+
+# 配置和日誌
+pyyaml>=6.0.1
+toml>=0.10.2
+python-dotenv>=1.0.0
+loguru>=0.7.0
+
+# 測試和開發
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.7.0
+
+# 其他實用工具
+tqdm>=4.66.0
+click>=8.1.0
+typer>=0.9.0
+pydantic>=2.5.0
+
+# 新增：進階滲透測試工具
+certipy-ad>=0.1.0
+awscli-local>=0.20.0
+scout-suite>=5.12.0
+prowler>=3.0.0
+pacu>=1.0.0
+kube-hunter>=0.6.0
+kube-bench>=0.6.0
+kubeshark>=1.0.0
+trufflehog>=3.0.0
+hashid>=3.1.0
+pyopenssl>=23.0.0
+
+# 新增：AI和機器學習增強
+openai>=1.0.0
+anthropic>=0.3.0
+ollama>=0.1.0
+chromadb>=0.4.0
+langchain>=0.1.0
+transformers>=4.35.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0
+
+# 新增：雲端安全工具
+azure-mgmt-security>=5.0.0
+google-cloud-security>=1.0.0
+boto3>=1.34.0
+kubernetes>=28.0.0
+docker>=6.1.0
+
+# 新增：網路安全工具
+mitmproxy>=10.0.0
+pyshark>=0.6.0
+dpkt>=1.9.8
+pypcap>=1.2.3
+
+# 新增：密碼學和加密
+cryptography>=41.0.0
+pycryptodome>=3.19.0
+bcrypt>=4.0.0
+passlib>=1.7.4
+
+# 新增：系統和進程分析
+psutil>=5.9.0
+pywin32>=306; sys_platform == "win32"
+pypiwin32>=223; sys_platform == "win32"
+
+# 新增：檔案分析
+pefile>=2023.2.7
+capstone>=4.0.2
+yara-python>=4.3.0
+
+# 新增：資料庫連接
+pymongo>=4.5.0
+redis>=5.0.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# 新增：Web框架和API
+flask>=3.0.0
+fastapi>=0.104.0
+uvicorn>=0.24.0
+aiohttp>=3.9.0
+
+# 新增：配置和日誌
+pyyaml>=6.0.1
+toml>=0.10.2
+python-dotenv>=1.0.0
+loguru>=0.7.0
+
+# 新增：測試和開發工具
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.7.0

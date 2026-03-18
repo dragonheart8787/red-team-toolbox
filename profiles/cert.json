@@ -1,0 +1,8 @@
+{
+  "mode": "cert",
+  "rate_limit": {"rps": 10, "burst": 20, "jitter": "5-20%"},
+  "forbid": ["dos"],
+  "scope": "defined_sow"
+}
+
+

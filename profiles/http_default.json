@@ -1,0 +1,40 @@
+{
+    "name": "Default HTTP Profile",
+    "version": "1.0",
+    "description": "A standard C2 profile emulating basic web traffic.",
+    "is_secure": false, 
+    "settings": {
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        
+        "get_task": {
+            "uri": "/api/v1/updates/check",
+            "method": "GET",
+            "params": {
+                "session_id": "session_id",
+                "metadata": "client_metadata"
+            }
+        },
+
+        "post_result": {
+            "uri": "/api/v1/updates/submit",
+            "method": "POST",
+            "params": {
+                "session_id": "session_id",
+                "task_id": "task_id",
+                "output": "task_output"
+            }
+        },
+
+        "register": {
+            "uri": "/api/v1/register",
+            "method": "POST",
+            "params": {
+                "session_id": "session_id",
+                "metadata": "implant_metadata"
+            }
+        }
+    }
+}
+
+
+

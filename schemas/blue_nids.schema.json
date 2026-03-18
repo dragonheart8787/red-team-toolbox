@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blue Team NIDS Analysis",
+  "type": "object",
+  "properties": {
+    "detection_risk": {"type": "string", "enum": ["low","medium","high"]},
+    "rules_clusters": {"type": "array", "items": {"type": "string"}},
+    "false_positive_sources": {"type": "array", "items": {"type": "string"}},
+    "tuning_suggestions": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["detection_risk","tuning_suggestions"]
+}
+
+
+

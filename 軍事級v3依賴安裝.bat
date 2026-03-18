@@ -1,0 +1,61 @@
+﻿@echo off
+chcp 65001 >nul
+echo 🚀 進階滲透測試平台 v3.0 依賴安裝器
+echo ========================================
+echo.
+
+echo 🔍 檢查Python環境...
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo ❌ 錯誤: 未找到Python，請先安裝Python 3.7+
+    pause
+    exit /b 1
+)
+
+echo ✅ Python環境檢查通過
+echo.
+
+echo 📦 開始安裝進階v3.0依賴包...
+echo.
+
+echo 🔧 安裝基礎網路工具...
+pip install requests
+pip install urllib3
+pip install socket
+
+echo.
+echo 🔓 安裝攻擊工具依賴...
+pip install paramiko
+pip install ftplib
+pip install telnetlib
+pip install smtplib
+
+echo.
+echo 🌐 安裝Web攻擊工具...
+pip install beautifulsoup4
+pip install lxml
+pip install html5lib
+
+echo.
+echo 🛠️ 安裝其他工具...
+pip install colorama
+pip install rich
+pip install psutil
+
+echo.
+echo 🔐 安裝進階加密工具...
+pip install cryptography
+pip install pycryptodome
+
+echo.
+echo ========================================
+echo ✅ 進階v3.0依賴安裝完成！
+echo ========================================
+echo.
+echo 📋 已安裝的套件:
+pip list | findstr -i "requests urllib3 paramiko beautifulsoup4 colorama rich psutil cryptography"
+echo.
+echo 🚀 現在可以運行進階滲透測試平台 v3.0了！
+echo 🎯 專為進階隱蔽攻擊設計，具備零信任突破能力
+echo.
+pause

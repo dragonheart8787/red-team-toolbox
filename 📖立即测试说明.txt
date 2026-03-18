@@ -1,0 +1,178 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║          📖 立即开始测试 - 三步完成                       ║
+║          Quick Test Guide - 3 Simple Steps               ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+
+🚀 方法 1: 最简单 - 使用主程序
+═══════════════════════════════════════════════════════════════
+
+步骤 1: 打开命令提示符 (CMD)
+    按 Win + R
+    输入: cmd
+    按 Enter
+
+步骤 2: 进入程序目录
+    cd C:\Users\User\Desktop\滲透程式
+
+步骤 3: 运行 HTB 工具
+    python crto_red_team_assistant.py
+
+步骤 4: 在菜单中选择
+    选择: 14 (HTB自动攻击)
+    输入目标: 127.0.0.1
+    选择模式: 1 (快速攻击)
+
+完成！等待 5-10 分钟查看结果
+
+
+🐳 方法 2: Docker + 自动攻击
+═══════════════════════════════════════════════════════════════
+
+步骤 1: 启动 DVWA (如果有Docker)
+    docker run -d -p 80:80 vulnerables/web-dvwa
+
+步骤 2: 等待 30 秒
+
+步骤 3: 运行 HTB 工具
+    python crto_red_team_assistant.py
+    选择: 14
+    输入: localhost
+    选择: 1
+
+完成！自动攻击 DVWA
+
+
+🌐 方法 3: 在线平台测试
+═══════════════════════════════════════════════════════════════
+
+TryHackMe (最简单):
+    1. 访问: https://tryhackme.com
+    2. 注册免费账号
+    3. 启动任意房间
+    4. 获取靶机 IP
+    5. 使用 HTB 工具攻击该 IP
+
+HackTheBox (专业):
+    1. 访问: https://www.hackthebox.com
+    2. 注册账号
+    3. 下载 VPN 配置
+    4. 连接 VPN: openvpn your_config.ovpn
+    5. 启动靶机，获取 IP
+    6. 使用 HTB 工具攻击
+
+
+⚡ 方法 4: 快速测试脚本
+═══════════════════════════════════════════════════════════════
+
+在 CMD 中运行:
+    cd C:\Users\User\Desktop\滲透程式
+    python quick_test.py
+
+或双击运行:
+    start_test.bat
+
+
+📝 完整测试命令示例
+═══════════════════════════════════════════════════════════════
+
+测试本地环境:
+    python crto_red_team_assistant.py
+    → 14 → 127.0.0.1 → 1
+
+测试 DVWA:
+    docker run -d -p 80:80 vulnerables/web-dvwa
+    python crto_red_team_assistant.py  
+    → 14 → localhost → 1
+
+测试 HTB 靶机:
+    (连接 HTB VPN)
+    python crto_red_team_assistant.py
+    → 14 → 10.10.10.X → 2
+
+
+🎯 推荐测试目标
+═══════════════════════════════════════════════════════════════
+
+【本地 Docker 环境】
+✅ DVWA (最简单)
+    docker run -d -p 80:80 vulnerables/web-dvwa
+    目标: localhost
+
+✅ WebGoat  
+    docker run -d -p 8080:8080 webgoat/webgoat
+    目标: localhost:8080
+
+✅ Juice Shop
+    docker run -d -p 3000:3000 bkimminich/juice-shop
+    目标: localhost:3000
+
+【在线平台】
+✅ TryHackMe - 初学者友好
+✅ HackTheBox - 专业级别
+✅ OverTheWire - 命令行练习
+
+
+💡 常见问题
+═══════════════════════════════════════════════════════════════
+
+Q: 没有 Docker 怎么办？
+A: 使用方法 3 (在线平台) 或安装 Docker Desktop
+
+Q: 找不到目标？
+A: 先 ping 测试连通性: ping 127.0.0.1
+
+Q: 工具运行出错？
+A: 确保在正确目录: cd C:\Users\User\Desktop\滲透程式
+
+Q: 想测试真实 HTB？
+A: 运行: python 🎓合法测试环境管理器.py
+   选择: 7 (配置HTB连接)
+
+
+🔧 有用的命令
+═══════════════════════════════════════════════════════════════
+
+检查 Docker:
+    docker --version
+
+查看运行的容器:
+    docker ps
+
+停止容器:
+    docker stop [容器ID]
+
+测试网络连接:
+    ping 127.0.0.1
+    ping localhost
+
+查看端口占用:
+    netstat -ano | findstr :80
+
+
+📞 需要帮助？
+═══════════════════════════════════════════════════════════════
+
+查看详细文档:
+    📄 📚合法测试环境完整指南.md
+    📄 🎯开始使用.txt  
+    📄 ⚡快速参考卡.txt
+
+
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║       🎉 选择任意方法，立即开始测试！                      ║
+║       Choose Any Method and Start Testing Now!           ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+
+推荐顺序:
+  1️⃣ 先尝试方法 1 (最简单，无需 Docker)
+  2️⃣ 如果有 Docker，试试方法 2
+  3️⃣ 想要更多挑战，使用方法 3
+
+祝测试顺利！🚀
+

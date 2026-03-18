@@ -1,0 +1,21 @@
+{
+  "basic_info": {
+    "ip": "172.67.217.190",
+    "country": "Canada",
+    "country_code": "CA",
+    "region": "Ontario",
+    "city": "Toronto",
+    "isp": "Cloudflare, Inc.",
+    "org": "Cloudflare, Inc.",
+    "timezone": "America/Toronto",
+    "lat": 43.6532,
+    "lon": -79.3832,
+    "as": "AS13335 Cloudflare, Inc."
+  },
+  "hosting_provider": "Cloudflare",
+  "risk_assessment": "低風險",
+  "recommendations": [
+    "✅ 風險等級較低",
+    "🛡️ 使用Cloudflare CDN保護"
+  ]
+}

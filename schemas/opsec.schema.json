@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OPSEC Scoring Output",
+  "type": "object",
+  "properties": {
+    "observability_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "likely_detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string"},
+          "indicator": {"type": "string"},
+          "reason": {"type": "string"}
+        },
+        "required": ["source","indicator","reason"]
+      }
+    },
+    "noise_reduction_tips": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  },
+  "required": ["observability_score","likely_detections","noise_reduction_tips"]
+}
+
+
+

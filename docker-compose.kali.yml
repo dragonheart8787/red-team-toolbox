@@ -1,0 +1,21 @@
+# Kali Linux 內建環境 - Docker Compose
+# 使用方式: docker-compose -f docker-compose.kali.yml up -d
+# 或由 kali_orchestrator.py 自動管理
+
+version: '3.8'
+
+services:
+  kali:
+    build:
+      context: ./kali
+      dockerfile: Dockerfile
+    image: sickos-kali-tools:latest
+    container_name: sickos_kali_tools
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    # 保持運行，供 kali_orchestrator 透過 docker exec 執行工具
+    command: sleep infinity
+    restart: unless-stopped

@@ -1,0 +1,26 @@
+# 授權範圍設定 - 必須配置後才能執行
+# 複製為 scope.yaml 並填入實際授權資訊
+# 未配置 scope.yaml 時，框架僅以 dry-run / read-only 模式運行
+
+scope:
+  # 授權類型: lab | research | pentest | none
+  # none = 僅 dry-run，不執行任何寫入或攻擊操作
+  mode: none
+
+  # 授權目標範圍（僅在 mode 為 lab/research/pentest 時生效）
+  targets:
+    - 192.168.56.0/24      # 範例：SickOs 靶機網段
+    # - 10.0.0.0/8         # 範例：內網測試
+  exclude: []
+
+  # 授權書路徑（可選，用於稽核）
+  authorization_file: null
+
+  # 有效期限（可選）
+  valid_until: null
+
+metadata:
+  project: "合法授權環境下的攻防學習框架"
+  purpose: "教育與研究"
+  operator: ""
+  created_at: ""
