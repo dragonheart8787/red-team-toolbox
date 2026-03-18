@@ -141,7 +141,7 @@ class CRTOAIAssistant:
 
         p_exploit_reg = exploit_subparsers.add_parser("register", help="註冊一個新的 PoC 腳本")
         p_exploit_reg.add_argument("name", help="為此 PoC 指定一個唯一的名稱")
-        p_exploit_reg.add_argument("path", help="PoC 腳本的路徑 (例如, pocs/example_poc.py)")
+        p_exploit_reg.add_argument("path", help="PoC 腳本的路徑 (例如, lab_only/pocs/example_poc.py)")
         p_exploit_reg.add_argument("--desc", default="", help="對此 PoC 的簡短描述")
 
         exploit_subparsers.add_parser("list", help="列出所有已註冊的 PoC")

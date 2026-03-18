@@ -19,6 +19,28 @@
 
 ---
 
+## Repo 根目錄（第一印象）
+
+訪客進入 repo 時，根目錄呈現**治理優先**的結構，而非 offensive toolkit 展示：
+
+```
+├── README.md           # 本文件：合法授權、治理原則
+├── scope.yaml.example  # 授權範圍範例
+├── scope_guard.py      # 授權守衛
+├── requirements.txt
+├── src/                # 核心架構：core、recon、ad_lab、reporting
+├── tests/              # 單元測試
+├── lab_only/           # 高風險模組（exploits、loot、modules）退至此
+├── research_only/
+├── 一鍵使用全部功能.bat
+├── 快速开始.bat
+└── ...（SickOs 掃描、報告、Kali 整合等教育用入口）
+```
+
+高風險名稱（Payload、C2、exploits、loot、CLASSIFIED 等）**不出現在根目錄**。
+
+---
+
 ## 架構概覽
 
 ```

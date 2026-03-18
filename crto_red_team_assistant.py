@@ -2784,7 +2784,7 @@ class LootManager:
     """
     v1.0: 提供一個結構化的方式來管理滲透測試過程中獲取的戰利品。
     """
-    def __init__(self, loot_file: str = "loot/loot.json"):
+    def __init__(self, loot_file: str = "lab_only/loot/loot.json"):
         """
         初始化戰利品管理器。
 
@@ -5716,7 +5716,7 @@ class LootManager:
     """
     v1.0: 提供一個結構化的方式來管理滲透測試過程中獲取的戰利品。
     """
-    def __init__(self, loot_file: str = "loot/loot.json"):
+    def __init__(self, loot_file: str = "lab_only/loot/loot.json"):
         """
         初始化戰利品管理器。
 

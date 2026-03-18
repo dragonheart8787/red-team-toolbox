@@ -11,6 +11,10 @@ env/
 # 本地設定（若有敏感 scope 可取消註解）
 # scope.yaml
 
+# 敏感報告檔名（避免公開展示）
+CLASSIFIED_*.json
+*PENTAGON*ATTACK*.json
+
 # 執行產出
 audit_logs/
 功能測試報告/

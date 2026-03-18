@@ -1,6 +1,18 @@
 # lab_only - 高風險模組（僅限授權實驗環境）
 
-本目錄包含僅在 **scope.yaml 設定 mode=lab** 時方可執行的模組。
+本目錄包含僅在 **scope.yaml 設定 mode=lab** 時方可執行的模組。  
+**不置於 repo 根目錄**，以符合治理優先的公開形象。
+
+## 目錄結構
+
+```
+lab_only/
+├── exploits/     # PoC 註冊與執行（原根目錄 exploits/）
+├── loot/         # 戰利品儲存（原根目錄 loot/）
+├── pocs/         # PoC 腳本（原根目錄 pocs/）
+├── modules/      # 高風險模組：Payload、C2、Cloud、Mobile、ZeroTrust 等
+└── README.md
+```
 
 ## 包含功能
 
