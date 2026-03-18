@@ -153,6 +153,9 @@ class MainConsole:
         
         if tool_number in tools:
             tool_file = tools[tool_number]
+            # 高風險工具已移至 lab_only/standalone/
+            if not os.path.exists(tool_file) and os.path.exists(os.path.join("lab_only", "standalone", tool_file)):
+                tool_file = os.path.join("lab_only", "standalone", tool_file)
             if os.path.exists(tool_file):
                 self.console.print(f"\n[bold green]🚀 啟動 {tool_file}...[/bold green]")
                 try:

@@ -14,6 +14,12 @@ env/
 # 敏感報告檔名（避免公開展示）
 CLASSIFIED_*.json
 *PENTAGON*ATTACK*.json
+*_attack_report_*.json
+*stealth*attack*.json
+htb_attack_report*.json
+victim_secrets.txt
+downloaded_loot*.txt
+implant_test_upload.txt
 
 # 執行產出
 audit_logs/

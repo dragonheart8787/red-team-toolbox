@@ -7,10 +7,11 @@
 
 ```
 lab_only/
-├── exploits/     # PoC 註冊與執行（原根目錄 exploits/）
-├── loot/         # 戰利品儲存（原根目錄 loot/）
-├── pocs/         # PoC 腳本（原根目錄 pocs/）
-├── modules/      # 高風險模組：Payload、C2、Cloud、Mobile、ZeroTrust 等
+├── scenarios/    # 測試情境註冊與執行（原 exploits/）
+├── findings/    # 偵察產出儲存（原 loot/）
+├── pocs/        # PoC 腳本
+├── modules/     # 高風險模組：Payload、C2、Cloud、Mobile、ZeroTrust 等
+├── standalone/  # 獨立高風險腳本（原根目錄）
 └── README.md
 ```
 

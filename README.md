@@ -30,14 +30,14 @@
 ├── requirements.txt
 ├── src/                # 核心架構：core、recon、ad_lab、reporting
 ├── tests/              # 單元測試
-├── lab_only/           # 高風險模組（exploits、loot、modules）退至此
+├── lab_only/           # 高風險模組（scenarios、findings、standalone）退至此，不置首頁
 ├── research_only/
 ├── 一鍵使用全部功能.bat
 ├── 快速开始.bat
 └── ...（SickOs 掃描、報告、Kali 整合等教育用入口）
 ```
 
-高風險名稱（Payload、C2、exploits、loot、CLASSIFIED 等）**不出現在根目錄**。
+高風險名稱（Payload、C2、exploits、loot、implant、stealth、CLASSIFIED 等）**不出現在根目錄**，已退至 `lab_only/`。
 
 ---
 

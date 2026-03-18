@@ -6,7 +6,7 @@ def build():
     """
     使用 PyInstaller 将 advanced_implant.py 打包成一个独立的 Windows EXE 文件。
     """
-    implant_script = Path("advanced_implant.py")
+    implant_script = Path(__file__).parent / "advanced_implant.py"
     if not implant_script.exists():
         print(f"[-] 错误: 植入物脚本 '{implant_script}' 未找到。请确保此脚本与 build_exe.py 在同一目录下。")
         sys.exit(1)
