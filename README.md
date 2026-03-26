@@ -19,9 +19,9 @@
 
 ---
 
-## Repo 根目錄（第一印象）
+## Repo 根目錄
 
-訪客進入 repo 時，根目錄呈現**治理優先**的結構，而非 offensive toolkit 展示：
+根目錄
 
 ```
 ├── README.md           # 本文件：合法授權、治理原則
@@ -43,7 +43,7 @@
 └── all_in_one_menu.py  # 一鍵選單入口
 ```
 
-高風險名稱（Payload、C2、exploits、loot、implant、stealth、CLASSIFIED 等）**不出現在根目錄**，已退至 `lab_only/`。
+
 
 ---
 
