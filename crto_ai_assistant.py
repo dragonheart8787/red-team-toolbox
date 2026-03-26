@@ -21,8 +21,12 @@ from datetime import datetime
 from typing import Dict, List, Optional, Any
 import subprocess
 
-# 從專案根目錄開始，確保能找到其他模組
-sys.path.append(str(Path(__file__).parent.parent))
+# 專案根目錄與 tools/（kali_orchestrator 等）
+_ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(_ROOT))
+_tools = _ROOT / "tools"
+if _tools.is_dir():
+    sys.path.insert(0, str(_tools))
 
 from validators import json_validate
 from evidence import writer as evidence_writer
@@ -36,8 +40,8 @@ from crto_red_team_assistant import (
     InternalRecon, Evasion
 )
 
-PROMPT_ROOT = Path(__file__).parent.parent / "prompts"
-SCHEMA_ROOT = Path(__file__).parent.parent / "schemas"
+PROMPT_ROOT = _ROOT / "prompts"
+SCHEMA_ROOT = _ROOT / "schemas"
 
 
 class CRTOAIAssistant:
@@ -94,7 +98,7 @@ class CRTOAIAssistant:
         p_web_subs.add_argument("domain", help="目標域名 (例如 'example.com')")
         p_web_subs.add_argument("--profile", default="default", help="要使用的操作 Profile")
         
-        p_web_admin = web_subparsers.add_parser("find-admin", help="尋找後台管理面板")
+        p_web_admin = web_subparsers.add_parser("find-admin", help="尋找後臺管理面板")
         p_web_admin.add_argument("url", help="目標網站的基礎 URL")
         p_web_admin.add_argument("--profile", default="default", help="要使用的操作 Profile")
         
@@ -308,7 +312,7 @@ class CRTOAIAssistant:
         auth_group.add_argument('--ntlm-hash', help='用於驗證的 NTLM 雜湊。')
 
         # --- 內部偵察指令 ---
-        recon_parser = subparsers.add_parser('recon', help='[情報搜集] 執行內部網路枚舉。')
+        recon_parser = subparsers.add_parser('recon', help='[情報蒐集] 執行內部網路枚舉。')
         recon_subparsers = recon_parser.add_subparsers(dest='recon_command', required=True)
         recon_subparsers.add_parser('list-users', help='列出所有域使用者。')
         recon_subparsers.add_parser('list-admins', help='列出所有域管理員。')
@@ -318,9 +322,9 @@ class CRTOAIAssistant:
         r_find_shares.add_argument('--host', default="", help='要查詢的特定主機 (可選)。')
 
         # --- [新增] Evasion 指令 ---
-        p_evasion = subparsers.add_parser("evasion", help="[隐匿] 生成用于绕过防御的 payloads。")
+        p_evasion = subparsers.add_parser("evasion", help="[隱匿] 生成用於繞過防禦的 payloads。")
         evasion_subparsers = p_evasion.add_subparsers(dest="evasion_cmd", required=True)
-        evasion_subparsers.add_parser("gen-amsi-bypass", help="生成一个 PowerShell AMSI 绕过 one-liner。")
+        evasion_subparsers.add_parser("gen-amsi-bypass", help="生成一個 PowerShell AMSI 繞過 one-liner。")
 
         args = parser.parse_args()
         
@@ -471,7 +475,7 @@ class CRTOAIAssistant:
             print(f"[!] 發生未知錯誤: {e}")
 
     def _parse_suggestions_to_actions(self, suggestions: List[str], host_ip: Optional[str]) -> List[Dict]:
-        """将 AI 生成的文本建议解析为结构化的、可执行的命令。"""
+        """將 AI 生成的文本建議解析為結構化的、可執行的命令。"""
         actions = []
         for sug in suggestions:
             # 偵察
@@ -526,7 +530,7 @@ class CRTOAIAssistant:
                 pass
             
             # 防禦繞過
-            elif "生成一个 PowerShell AMSI 绕过 one-liner" in sug:
+            elif "生成一個 PowerShell AMSI 繞過 one-liner" in sug:
                 actions.append({"type": "evasion", "command": "evasion gen-amsi-bypass", "reason": sug})
 
             # 漏洞利用
@@ -692,7 +696,7 @@ class CRTOAIAssistant:
             elif args.web_cmd == "find-admin":
                 results = analyzer.find_admin_panels(base_url=args.url, **recon_profile)
                 if results:
-                    table = Table(title=f"發現的潛在後台 - {args.url}")
+                    table = Table(title=f"發現的潛在後臺 - {args.url}")
                     table.add_column("URL", style="cyan")
                     table.add_column("狀態碼", style="magenta", justify="center")
                     table.add_column("頁面標題", style="green")

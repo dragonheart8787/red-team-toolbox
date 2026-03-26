@@ -48,7 +48,7 @@ def kerberos_plan(domain: str) -> dict:
             "遵守速率與帳號鎖定策略",
             "保護憑證與票據，不外傳"
         ],
-        "notes": "替換 {DOMAIN}/DC 與憑證占位符；僅在授權 Lab 環境使用。",
+        "notes": "替換 {DOMAIN}/DC 與憑證佔位符；僅在授權 Lab 環境使用。",
     }
 
 

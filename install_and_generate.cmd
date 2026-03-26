@@ -38,7 +38,7 @@ echo.
 
 echo [步驟 3/3] 生成報告...
 echo.
-python generate_report.py
+python tools\generate_report.py
 if errorlevel 1 (
     echo.
     echo   [X] 生成失敗

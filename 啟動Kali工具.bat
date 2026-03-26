@@ -31,21 +31,21 @@ if "%choice%"=="0" exit /b 0
 goto menu
 
 :status
-python kali_orchestrator.py status
+python tools\kali_orchestrator.py status
 pause
 goto menu
 
 :nmap
 echo.
 set /p target=輸入目標 IP (例如 192.168.56.101): 
-python kali_orchestrator.py run nmap -sV -sC %target%
+python tools\kali_orchestrator.py run nmap -sV -sC %target%
 pause
 goto menu
 
 :nikto
 echo.
 set /p target=輸入目標 URL (例如 http://192.168.56.101): 
-python kali_orchestrator.py run nikto -h %target%
+python tools\kali_orchestrator.py run nikto -h %target%
 pause
 goto menu
 
@@ -56,16 +56,16 @@ echo 範例: gobuster dir -u http://192.168.56.101 -w /usr/share/wordlists/dirb/
 echo.
 set /p tool=工具名稱: 
 set /p args=參數 (以空格分隔): 
-python kali_orchestrator.py run %tool% %args%
+python tools\kali_orchestrator.py run %tool% %args%
 pause
 goto menu
 
 :install
-python kali_orchestrator.py install-wsl
+python tools\kali_orchestrator.py install-wsl
 pause
 goto menu
 
 :list
-python kali_orchestrator.py list
+python tools\kali_orchestrator.py list
 pause
 goto menu

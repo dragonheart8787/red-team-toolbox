@@ -39,7 +39,7 @@ def build_ad_enum_plan(domain: str) -> dict:
             "GetUserSPNs.py {DOMAIN}/user:pass -dc-ip DC --request",
             "secretsdump.py {DOMAIN}/user:pass@TARGET",
         ],
-        "notes": "請替換 {DOMAIN}/DC/TARGET 與憑證占位符；僅在授權環境使用。",
+        "notes": "請替換 {DOMAIN}/DC/TARGET 與憑證佔位符；僅在授權環境使用。",
     }
 
 

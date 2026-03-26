@@ -19,7 +19,7 @@ CERT_DIR = "certs"
 CERT_PATH = os.path.join(CERT_DIR, "cert.pem")
 KEY_PATH = os.path.join(CERT_DIR, "key.pem")
 
-# 禁用 Flask 的标准日志
+# 禁用 Flask 的標準日誌
 log = logging.getLogger('werkzeug')
 log.setLevel(logging.ERROR)
 
@@ -101,7 +101,7 @@ def ensure_certs_exist(cert_path, key_path):
     else:
         print("[+] TLS 憑證已存在。")
 
-# --- C2 核心类 ---
+# --- C2 核心類 ---
 class C2Session:
     def __init__(self, session_id, addr):
         self.id = session_id
@@ -313,7 +313,7 @@ def submit_result():
     c2_server.handle_task_result(session_id, task_id, output)
     return jsonify({"status": "success"})
 
-# --- 主执行逻辑 ---
+# --- 主執行邏輯 ---
 def run_flask_app(host, port, use_tls):
     if use_tls:
         ensure_certs_exist(CERT_PATH, KEY_PATH)

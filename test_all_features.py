@@ -21,6 +21,8 @@ if sys.platform == 'win32':
 
 REPORT_DIR = Path("功能測試報告")
 RESULTS = []
+_ROOT = Path(__file__).resolve().parent
+_TOOLS = _ROOT / "tools"
 
 
 def log_test(name: str, passed: bool, detail: str = ""):
@@ -62,6 +64,8 @@ def main():
     print(f"  測試時間: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60 + "\n")
 
+    sys.path.insert(0, str(_TOOLS))
+
     # ========== 0. 單元測試（邏輯與行為） ==========
     print("[0/9] 單元測試（邏輯與行為驗證）")
     try:
@@ -99,18 +103,18 @@ def main():
 
     # ========== 2. SickOs 掃描模組 ==========
     print("\n[2/9] SickOs 掃描模組")
-    ok, _ = run_cmd([sys.executable, "simple_manual_test.py", "--help"])
+    ok, _ = run_cmd([sys.executable, str(_TOOLS / "simple_manual_test.py"), "--help"])
     log_test("simple_manual_test --help", ok)
-    ok, _ = run_cmd([sys.executable, "no_vm_scan.py", "--help"])
+    ok, _ = run_cmd([sys.executable, str(_TOOLS / "no_vm_scan.py"), "--help"])
     log_test("no_vm_scan --help", ok)
-    ok, _ = run_cmd([sys.executable, "simple_auto_scan.py", "--help"])
+    ok, _ = run_cmd([sys.executable, str(_TOOLS / "simple_auto_scan.py"), "--help"])
     log_test("simple_auto_scan --help", ok)
 
     # ========== 3. Kali 編排器 ==========
     print("\n[3/9] Kali 工具編排器")
-    ok, _ = run_cmd([sys.executable, "kali_orchestrator.py", "status"])
+    ok, _ = run_cmd([sys.executable, str(_TOOLS / "kali_orchestrator.py"), "status"])
     log_test("kali status", ok)
-    ok, _ = run_cmd([sys.executable, "kali_orchestrator.py", "list"])
+    ok, _ = run_cmd([sys.executable, str(_TOOLS / "kali_orchestrator.py"), "list"])
     log_test("kali list", ok)
 
     # ========== 4. CRTO AI 助手 ==========
@@ -176,10 +180,16 @@ def main():
     # ========== 8. 檔案存在檢查 ==========
     print("\n[8/9] 關鍵檔案檢查")
     key_files = [
-        "快速开始.bat", "simple_manual_test.py", "no_vm_scan.py",
-        "kali_orchestrator.py", "generate_report.py", "crto_ai_assistant.py",
-        "crto_red_team_assistant.py", "requirements.txt",
-        "完整功能與能力總覽.md", "啟動Kali工具.bat",
+        "快速開始.bat",
+        "tools/simple_manual_test.py",
+        "tools/no_vm_scan.py",
+        "tools/kali_orchestrator.py",
+        "tools/generate_report.py",
+        "crto_ai_assistant.py",
+        "crto_red_team_assistant.py",
+        "requirements.txt",
+        "docs/完整功能與能力總覽.md",
+        "啟動Kali工具.bat",
     ]
     for f in key_files:
         exists = Path(f).exists()

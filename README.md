@@ -30,11 +30,17 @@
 ├── requirements.txt
 ├── src/                # 核心架構：core、recon、ad_lab、reporting
 ├── tests/              # 單元測試
-├── lab_only/           # 高風險模組（scenarios、findings、standalone）退至此，不置首頁
+├── tools/              # 掃描／Kali 編排／學術報告產生腳本
+├── docs/               # 說明與報告（含完整功能總覽）
+├── launchers/          # 其餘啟動用 .bat（根目錄僅保留常用捷徑）
+├── lab_only/           # 高風險模組（scenarios、findings、standalone）
 ├── research_only/
 ├── 一鍵使用全部功能.bat
-├── 快速开始.bat
-└── ...（SickOs 掃描、報告、Kali 整合等教育用入口）
+├── 快速開始.bat
+├── install.bat
+├── 啟動Kali工具.bat
+├── 測試全部功能.bat
+└── all_in_one_menu.py  # 一鍵選單入口
 ```
 
 高風險名稱（Payload、C2、exploits、loot、implant、stealth、CLASSIFIED 等）**不出現在根目錄**，已退至 `lab_only/`。

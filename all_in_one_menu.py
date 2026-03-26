@@ -15,6 +15,11 @@ if sys.platform == 'win32':
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
+TOOLS = os.path.join(ROOT, "tools")
+
+
+def tool_py(name: str) -> str:
+    return os.path.join(TOOLS, name)
 
 
 def run(cmd):
@@ -104,23 +109,23 @@ def main():
 
         if choice == "1":
             print("\n[快速開始]\n")
-            bat = os.path.join(ROOT, "快速开始.bat")
+            bat = os.path.join(ROOT, "快速開始.bat")
             if os.path.isfile(bat):
                 subprocess.call(["cmd", "/c", bat])
             else:
-                print("找不到 快速开始.bat")
+                print("找不到 快速開始.bat")
             input("\n按 Enter 繼續...")
             continue
 
         if choice == "2":
             print("\n[純網路掃描]\n")
-            run(["python", "no_vm_scan.py"])
+            run(["python", tool_py("no_vm_scan.py")])
             input("\n按 Enter 繼續...")
             continue
 
         if choice == "3":
             print("\n[自動掃描]\n")
-            run(["python", "simple_auto_scan.py"])
+            run(["python", tool_py("simple_auto_scan.py")])
             input("\n按 Enter 繼續...")
             continue
 
@@ -133,13 +138,13 @@ def main():
             if not ip:
                 print("未輸入 IP")
             else:
-                run(["python", "simple_manual_test.py", ip])
+                run(["python", tool_py("simple_manual_test.py"), ip])
             input("\n按 Enter 繼續...")
             continue
 
         if choice == "5":
             print("\n[Kali 狀態]\n")
-            run(["python", "kali_orchestrator.py", "status"])
+            run(["python", tool_py("kali_orchestrator.py"), "status"])
             input("\n按 Enter 繼續...")
             continue
 
@@ -149,7 +154,7 @@ def main():
                 target = input("輸入目標 IP: ").strip() or "192.168.56.101"
             except (EOFError, KeyboardInterrupt):
                 continue
-            run(["python", "kali_orchestrator.py", "run", "nmap", "-sV", "-sC", target])
+            run(["python", tool_py("kali_orchestrator.py"), "run", "nmap", "-sV", "-sC", target])
             input("\n按 Enter 繼續...")
             continue
 
@@ -159,7 +164,7 @@ def main():
                 target = input("輸入目標 URL 例如 http://192.168.56.101: ").strip() or "http://192.168.56.101"
             except (EOFError, KeyboardInterrupt):
                 continue
-            run(["python", "kali_orchestrator.py", "run", "nikto", "-h", target])
+            run(["python", tool_py("kali_orchestrator.py"), "run", "nikto", "-h", target])
             input("\n按 Enter 繼續...")
             continue
 
@@ -174,19 +179,19 @@ def main():
             except (EOFError, KeyboardInterrupt):
                 continue
             if tool:
-                run(["python", "kali_orchestrator.py", "run", tool] + (args.split() if args else []))
+                run(["python", tool_py("kali_orchestrator.py"), "run", tool] + (args.split() if args else []))
             input("\n按 Enter 繼續...")
             continue
 
         if choice == "9":
             print("\n[Kali 安裝指引]\n")
-            run(["python", "kali_orchestrator.py", "install-wsl"])
+            run(["python", tool_py("kali_orchestrator.py"), "install-wsl"])
             input("\n按 Enter 繼續...")
             continue
 
         if choice == "L":
             print("\n[列出 Kali 工具]\n")
-            run(["python", "kali_orchestrator.py", "list"])
+            run(["python", tool_py("kali_orchestrator.py"), "list"])
             input("\n按 Enter 繼續...")
             continue
 
@@ -274,13 +279,16 @@ def main():
 
         if choice == "H":
             print("\n[HTB 自動攻擊]\n")
-            for name in ["🎯HTB自動攻擊啟動器.bat", "HTB自動攻擊啟動器.bat"]:
-                p = os.path.join(ROOT, name)
+            htb_candidates = [
+                os.path.join(ROOT, "lab_only", "standalone", "🎯HTB自動攻擊啟動器.bat"),
+                os.path.join(ROOT, "launchers", "🎯HTB自動攻擊啟動器.bat"),
+            ]
+            for p in htb_candidates:
                 if os.path.isfile(p):
                     subprocess.call(["cmd", "/c", p])
                     break
             else:
-                print("找不到 HTB 啟動器")
+                print("找不到 HTB 啟動器（預期於 lab_only/standalone/）")
             input("\n按 Enter 繼續...")
             continue
 

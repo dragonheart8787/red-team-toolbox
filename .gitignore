@@ -21,6 +21,10 @@ victim_secrets.txt
 downloaded_loot*.txt
 implant_test_upload.txt
 
+# 測試產物（勿提交二進位）
+test_binary.exe
+test_evidence/*.output
+
 # 執行產出
 audit_logs/
 功能測試報告/
