@@ -89,7 +89,7 @@
 
 步驟 3/4: 訪問測試環境
 
-📱 DVWA 訪問信息:
+📱 DVWA 訪問資訊:
   地址: http://localhost
   帳號: admin
   密碼: password

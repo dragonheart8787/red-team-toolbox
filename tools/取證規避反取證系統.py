@@ -658,7 +658,7 @@ class AntiForensicSystem:
         return total_success_rate / len(techniques)
     
     def _get_technique_info(self, technique_id: str) -> Optional[Dict]:
-        """獲取技術信息"""
+        """獲取技術資訊"""
         for category, techniques in self.anti_forensic_techniques.items():
             if technique_id in techniques:
                 return techniques[technique_id]
@@ -1133,7 +1133,7 @@ def main():
     """主函數"""
     system = AntiForensicSystem()
     
-    # 示例目標信息
+    # 示例目標資訊
     target_info = {
         'os': 'Windows',
         'forensic_tools': ['FTK', 'EnCase', 'Volatility']

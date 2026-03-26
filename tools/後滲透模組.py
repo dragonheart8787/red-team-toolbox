@@ -571,9 +571,9 @@ class DataExfiltrationEngine:
             return False
     
     def _exfiltrate_system_info(self) -> bool:
-        """竊取系統信息"""
+        """竊取系統資訊"""
         try:
-            # 模擬系統信息竊取
+            # 模擬系統資訊竊取
             system_info = {
                 'hostname': socket.gethostname(),
                 'os': os.name,
@@ -585,7 +585,7 @@ class DataExfiltrationEngine:
             return True
             
         except Exception as e:
-            self.console.print(f"❌ 系統信息竊取失敗: {e}", style="red")
+            self.console.print(f"❌ 系統資訊竊取失敗: {e}", style="red")
             return False
     
     def _exfiltrate_generic_data(self, data_type: str, target_path: str = None) -> bool:
@@ -885,7 +885,7 @@ class PostExploitationModule:
             self.console.print("1. 查看竊取方法")
             self.console.print("2. 竊取文檔")
             self.console.print("3. 竊取憑證")
-            self.console.print("4. 竊取系統信息")
+            self.console.print("4. 竊取系統資訊")
             self.console.print("5. 查看竊取結果")
             self.console.print("0. 返回主選單")
             
@@ -944,12 +944,12 @@ class PostExploitationModule:
             self.console.print("❌ 憑證竊取失敗", style="red")
     
     def _exfiltrate_system_info(self):
-        """竊取系統信息"""
+        """竊取系統資訊"""
         success = self.data_exfiltration.exfiltrate_data("system_info")
         if success:
-            self.console.print("✅ 系統信息竊取成功", style="green")
+            self.console.print("✅ 系統資訊竊取成功", style="green")
         else:
-            self.console.print("❌ 系統信息竊取失敗", style="red")
+            self.console.print("❌ 系統資訊竊取失敗", style="red")
     
     def _show_exfiltration_results(self):
         """顯示竊取結果"""

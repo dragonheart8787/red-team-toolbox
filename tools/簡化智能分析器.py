@@ -1,34 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-智能目標分析器 - 根據網域內容和功能智能掃描VPN端點和內網網址
+簡化智能分析器 - 根據網域內容和功能智能掃描VPN端點和內網網址
 """
 
 import sys
 import os
-import re
-import time
 import socket
-import dns.resolver
-import requests
-from urllib.parse import urlparse, urljoin
-from rich.console import Console
-from rich.prompt import Prompt, IntPrompt
-from rich.panel import Panel
-from rich.table import Table
-from rich.progress import Progress, SpinnerColumn, TextColumn
-from concurrent.futures import ThreadPoolExecutor, as_completed
-import whois
-import ssl
+import time
 import json
 
-class IntelligentTargetAnalyzer:
+class SimpleIntelligentAnalyzer:
     def __init__(self):
-        self.console = Console()
-        self.session = requests.Session()
-        self.session.headers.update({
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        })
         self.discovered_targets = {
             'vpn_endpoints': [],
             'internal_networks': [],
@@ -39,10 +22,10 @@ class IntelligentTargetAnalyzer:
         }
         
     def display_banner(self):
-        """顯示智能目標分析器橫幅"""
+        """顯示簡化智能分析器橫幅"""
         banner = """
 ╔══════════════════════════════════════════════════════════════╗
-║              🧠 智能目標分析器 v2.0 🧠                        ║
+║              🧠 簡化智能分析器 v1.0 🧠                        ║
 ║                                                              ║
 ║  ██╗███╗   ██╗████████╗███████╗██╗  ██╗ █████╗ ███╗   ███╗ ║
 ║  ██║████╗  ██║╚══██╔══╝██╔════╝██║  ██║██╔══██╗████╗ ████║ ║
@@ -55,19 +38,19 @@ class IntelligentTargetAnalyzer:
 ║  [bold red]⚠️  僅供授權滲透測試使用！[/bold red]                        ║
 ╚══════════════════════════════════════════════════════════════╝
         """
-        self.console.print(Panel(banner, style="bold blue"))
+        print(banner)
         
     def analyze_domain_description(self, description):
         """分析用戶描述的網域內容和功能"""
-        self.console.print(f"\n[bold cyan]🔍 分析網域描述: {description}[/bold cyan]")
+        print(f"\n🔍 分析網域描述: {description}")
         
         # 提取關鍵詞
         keywords = self.extract_keywords(description)
-        self.console.print(f"[yellow]📝 提取關鍵詞: {', '.join(keywords)}[/yellow]")
+        print(f"📝 提取關鍵詞: {', '.join(keywords)}")
         
         # 分析網域類型
         domain_type = self.classify_domain_type(description, keywords)
-        self.console.print(f"[green]🏷️  網域類型: {domain_type}[/green]")
+        print(f"🏷️  網域類型: {domain_type}")
         
         return keywords, domain_type
         
@@ -112,41 +95,30 @@ class IntelligentTargetAnalyzer:
             
     def intelligent_target_discovery(self, base_domain, description):
         """智能目標發現"""
-        self.console.print(f"\n[bold cyan]🚀 開始智能目標發現[/bold cyan]")
-        self.console.print(f"基礎網域: {base_domain}")
+        print(f"\n🚀 開始智能目標發現")
+        print(f"基礎網域: {base_domain}")
         
         try:
-            with Progress(
-                SpinnerColumn(),
-                TextColumn("[progress.description]{task.description}"),
-                console=self.console
-            ) as progress:
-                
-                # 任務1: 分析網域描述
-                task1 = progress.add_task("分析網域描述...", total=None)
-                keywords, domain_type = self.analyze_domain_description(description)
-                progress.update(task1, completed=True)
-                
-                # 任務2: 智能子域名枚舉
-                task2 = progress.add_task("智能子域名枚舉...", total=None)
-                subdomains = self.intelligent_subdomain_enumeration(base_domain, domain_type, keywords)
-                progress.update(task2, completed=True)
-                
-                # 任務3: VPN端點發現
-                task3 = progress.add_task("VPN端點發現...", total=None)
-                vpn_targets = self.discover_vpn_endpoints(base_domain, subdomains, domain_type)
-                progress.update(task3, completed=True)
-                
-                # 任務4: 內網網址發現
-                task4 = progress.add_task("內網網址發現...", total=None)
-                internal_targets = self.discover_internal_networks(base_domain, subdomains, domain_type)
-                progress.update(task4, completed=True)
-                
-                # 任務5: 相關網域發現
-                task5 = progress.add_task("相關網域發現...", total=None)
-                related_domains = self.discover_related_domains(base_domain, domain_type, keywords)
-                progress.update(task5, completed=True)
-                
+            # 分析網域描述
+            print("🔍 分析網域描述...")
+            keywords, domain_type = self.analyze_domain_description(description)
+            
+            # 智能子域名枚舉
+            print("🔍 智能子域名枚舉...")
+            subdomains = self.intelligent_subdomain_enumeration(base_domain, domain_type, keywords)
+            
+            # VPN端點發現
+            print("🔍 VPN端點發現...")
+            vpn_targets = self.discover_vpn_endpoints(base_domain, subdomains, domain_type)
+            
+            # 內網網址發現
+            print("🔍 內網網址發現...")
+            internal_targets = self.discover_internal_networks(base_domain, subdomains, domain_type)
+            
+            # 相關網域發現
+            print("🔍 相關網域發現...")
+            related_domains = self.discover_related_domains(base_domain, domain_type, keywords)
+            
             # 整合結果
             self.integrate_discovery_results(subdomains, vpn_targets, internal_targets, related_domains)
             
@@ -154,11 +126,11 @@ class IntelligentTargetAnalyzer:
             self.display_discovery_results()
             
         except Exception as e:
-            self.console.print(f"[red]❌ 智能目標發現失敗: {e}[/red]")
+            print(f"❌ 智能目標發現失敗: {e}")
             
     def intelligent_subdomain_enumeration(self, base_domain, domain_type, keywords):
         """智能子域名枚舉"""
-        self.console.print(f"\n[bold yellow]🔍 智能子域名枚舉[/bold yellow]")
+        print(f"\n🔍 智能子域名枚舉")
         
         # 根據網域類型和關鍵詞生成相關子域名
         relevant_subdomains = self.generate_relevant_subdomains(domain_type, keywords)
@@ -175,34 +147,26 @@ class IntelligentTargetAnalyzer:
         
         discovered_subdomains = []
         
-        with Progress(
-            SpinnerColumn(),
-            TextColumn("[progress.description]{task.description}"),
-            console=self.console
-        ) as progress:
-            
-            task = progress.add_task("掃描子域名...", total=len(all_subdomains))
-            
-            for subdomain in all_subdomains:
-                try:
-                    full_domain = f"{subdomain}.{base_domain}"
-                    ip_address = socket.gethostbyname(full_domain)
-                    
-                    discovered_subdomains.append({
-                        'subdomain': subdomain,
-                        'full_domain': full_domain,
-                        'ip_address': ip_address,
-                        'type': self.classify_subdomain_type(subdomain, domain_type)
-                    })
-                    
-                    self.console.print(f"[green]✅ 發現: {full_domain} -> {ip_address}[/green]")
-                    
-                except socket.gaierror:
-                    pass
-                except Exception as e:
-                    pass
-                    
-                progress.update(task, advance=1)
+        print(f"掃描 {len(all_subdomains)} 個子域名...")
+        
+        for subdomain in all_subdomains:
+            try:
+                full_domain = f"{subdomain}.{base_domain}"
+                ip_address = socket.gethostbyname(full_domain)
+                
+                discovered_subdomains.append({
+                    'subdomain': subdomain,
+                    'full_domain': full_domain,
+                    'ip_address': ip_address,
+                    'type': self.classify_subdomain_type(subdomain, domain_type)
+                })
+                
+                print(f"✅ 發現: {full_domain} -> {ip_address}")
+                
+            except socket.gaierror:
+                pass
+            except Exception as e:
+                pass
                 
         return discovered_subdomains
         
@@ -255,7 +219,7 @@ class IntelligentTargetAnalyzer:
             
     def discover_vpn_endpoints(self, base_domain, subdomains, domain_type):
         """發現VPN端點"""
-        self.console.print(f"\n[bold yellow]🔍 VPN端點發現[/bold yellow]")
+        print(f"\n🔍 VPN端點發現")
         
         vpn_targets = []
         vpn_ports = [443, 1194, 500, 1723, 22, 3389, 5900]
@@ -291,7 +255,7 @@ class IntelligentTargetAnalyzer:
                         'confidence': service_info['confidence']
                     })
                     
-                    self.console.print(f"[green]✅ VPN端點: {hostname}:{port} ({service_info['service']})[/green]")
+                    print(f"✅ VPN端點: {hostname}:{port} ({service_info['service']})")
                     
             except Exception:
                 continue
@@ -319,7 +283,7 @@ class IntelligentTargetAnalyzer:
             
     def discover_internal_networks(self, base_domain, subdomains, domain_type):
         """發現內網網址"""
-        self.console.print(f"\n[bold yellow]🔍 內網網址發現[/bold yellow]")
+        print(f"\n🔍 內網網址發現")
         
         internal_targets = []
         
@@ -386,7 +350,7 @@ class IntelligentTargetAnalyzer:
         
     def discover_related_domains(self, base_domain, domain_type, keywords):
         """發現相關網域"""
-        self.console.print(f"\n[bold yellow]🔍 相關網域發現[/bold yellow]")
+        print(f"\n🔍 相關網域發現")
         
         related_domains = []
         
@@ -421,7 +385,7 @@ class IntelligentTargetAnalyzer:
                     'ip': ip_address,
                     'type': '相關網域'
                 })
-                self.console.print(f"[green]✅ 相關網域: {domain} -> {ip_address}[/green]")
+                print(f"✅ 相關網域: {domain} -> {ip_address}")
             except socket.gaierror:
                 pass
                 
@@ -436,69 +400,49 @@ class IntelligentTargetAnalyzer:
         
     def display_discovery_results(self):
         """顯示發現結果"""
-        self.console.print(f"\n[bold green]🎯 智能目標發現完成！[/bold green]")
-        self.console.print("=" * 80)
-        
-        # 創建結果表格
-        table = Table(title="發現結果總覽")
-        table.add_column("類型", style="cyan")
-        table.add_column("數量", style="magenta")
-        table.add_column("詳細信息", style="green")
+        print(f"\n🎯 智能目標發現完成！")
+        print("=" * 80)
         
         # VPN端點
         vpn_count = len(self.discovered_targets['vpn_endpoints'])
-        vpn_details = ", ".join([f"{t['hostname']}:{t['port']}" for t in self.discovered_targets['vpn_endpoints'][:3]])
-        if vpn_count > 3:
-            vpn_details += f" 等{vpn_count}個"
-        table.add_row("VPN端點", str(vpn_count), vpn_details)
+        print(f"🔐 VPN端點: {vpn_count}個")
         
         # 內網網址
         internal_count = len(self.discovered_targets['internal_networks'])
-        internal_details = ", ".join([t['ip'] for t in self.discovered_targets['internal_networks'][:3]])
-        if internal_count > 3:
-            internal_details += f" 等{internal_count}個"
-        table.add_row("內網網址", str(internal_count), internal_details)
+        print(f"🏠 內網網址: {internal_count}個")
         
         # 子域名
         subdomain_count = len(self.discovered_targets['subdomains'])
-        subdomain_details = ", ".join([t['subdomain'] for t in self.discovered_targets['subdomains'][:3]])
-        if subdomain_count > 3:
-            subdomain_details += f" 等{subdomain_count}個"
-        table.add_row("子域名", str(subdomain_count), subdomain_details)
+        print(f"🌐 子域名: {subdomain_count}個")
         
         # 相關網域
         related_count = len(self.discovered_targets['related_domains'])
-        related_details = ", ".join([t['domain'] for t in self.discovered_targets['related_domains'][:3]])
-        if related_count > 3:
-            related_details += f" 等{related_count}個"
-        table.add_row("相關網域", str(related_count), related_details)
-        
-        self.console.print(table)
+        print(f"🔗 相關網域: {related_count}個")
         
         # 顯示詳細結果
         self.show_detailed_results()
         
     def show_detailed_results(self):
         """顯示詳細結果"""
-        self.console.print(f"\n[bold cyan]📋 詳細結果[/bold cyan]")
+        print(f"\n📋 詳細結果")
         
-        # VPN端點詳細信息
+        # VPN端點詳細資訊
         if self.discovered_targets['vpn_endpoints']:
-            self.console.print(f"\n[bold yellow]🔐 VPN端點:[/bold yellow]")
+            print(f"\n🔐 VPN端點:")
             for vpn in self.discovered_targets['vpn_endpoints']:
-                self.console.print(f"  • {vpn['hostname']}:{vpn['port']} - {vpn['service']} ({vpn['type']})")
+                print(f"  • {vpn['hostname']}:{vpn['port']} - {vpn['service']} ({vpn['type']})")
                 
-        # 內網網址詳細信息
+        # 內網網址詳細資訊
         if self.discovered_targets['internal_networks']:
-            self.console.print(f"\n[bold yellow]🏠 內網網址:[/bold yellow]")
+            print(f"\n🏠 內網網址:")
             for internal in self.discovered_targets['internal_networks']:
-                self.console.print(f"  • {internal['ip']} - {internal['description']}")
+                print(f"  • {internal['ip']} - {internal['description']}")
                 
-        # 子域名詳細信息
+        # 子域名詳細資訊
         if self.discovered_targets['subdomains']:
-            self.console.print(f"\n[bold yellow]🌐 子域名:[/bold yellow]")
+            print(f"\n🌐 子域名:")
             for subdomain in self.discovered_targets['subdomains']:
-                self.console.print(f"  • {subdomain['full_domain']} -> {subdomain['ip_address']} ({subdomain['type']})")
+                print(f"  • {subdomain['full_domain']} -> {subdomain['ip_address']} ({subdomain['type']})")
                 
     def save_discovery_results(self, filename=None):
         """保存發現結果"""
@@ -509,22 +453,22 @@ class IntelligentTargetAnalyzer:
         try:
             with open(filename, 'w', encoding='utf-8') as f:
                 json.dump(self.discovered_targets, f, ensure_ascii=False, indent=2, default=str)
-            self.console.print(f"\n[green]✅ 結果已保存到: {filename}[/green]")
+            print(f"\n✅ 結果已保存到: {filename}")
         except Exception as e:
-            self.console.print(f"[red]❌ 保存失敗: {e}[/red]")
+            print(f"❌ 保存失敗: {e}")
             
     def main_menu(self):
         """主選單"""
         while True:
             try:
-                self.console.print(f"\n[bold cyan]選擇操作:[/bold cyan]")
-                self.console.print("1. 🎯 開始智能目標發現")
-                self.console.print("2. 💾 保存發現結果")
-                self.console.print("3. 📊 查看結果摘要")
-                self.console.print("4. 🔄 重新分析")
-                self.console.print("5. ❌ 退出")
+                print(f"\n選擇操作:")
+                print("1. 🎯 開始智能目標發現")
+                print("2. 💾 保存發現結果")
+                print("3. 📊 查看結果摘要")
+                print("4. 🔄 重新分析")
+                print("5. ❌ 退出")
                 
-                choice = Prompt.ask("請選擇", choices=["1", "2", "3", "4", "5"])
+                choice = input("請選擇 (1-5): ").strip()
                 
                 if choice == "1":
                     self.start_intelligent_discovery()
@@ -541,48 +485,50 @@ class IntelligentTargetAnalyzer:
                         'ip_ranges': [],
                         'network_services': []
                     }
-                    self.console.print("[green]✅ 結果已重置[/green]")
+                    print("✅ 結果已重置")
                 elif choice == "5":
-                    self.console.print("[bold green]感謝使用智能目標分析器！[/bold green]")
+                    print("感謝使用簡化智能分析器！")
                     break
+                else:
+                    print("❌ 無效選擇，請重新輸入")
                     
             except KeyboardInterrupt:
-                self.console.print("\n[bold yellow]操作被用戶中斷[/bold yellow]")
+                print("\n操作被用戶中斷")
                 break
             except Exception as e:
-                self.console.print(f"[red]❌ 發生錯誤: {e}[/red]")
+                print(f"❌ 發生錯誤: {e}")
                 
     def start_intelligent_discovery(self):
         """開始智能目標發現"""
         try:
             # 獲取基礎網域
-            base_domain = Prompt.ask("請輸入基礎網域 (例如: example.com)")
+            base_domain = input("請輸入基礎網域 (例如: example.com): ").strip()
             if not base_domain:
-                self.console.print("[red]❌ 網域不能為空[/red]")
+                print("❌ 網域不能為空")
                 return
                 
             # 獲取網域描述
-            description = Prompt.ask("請描述這個網域的主要內容和功能")
+            description = input("請描述這個網域的主要內容和功能: ").strip()
             if not description:
-                self.console.print("[red]❌ 描述不能為空[/red]")
+                print("❌ 描述不能為空")
                 return
                 
             # 開始智能發現
             self.intelligent_target_discovery(base_domain, description)
             
         except Exception as e:
-            self.console.print(f"[red]❌ 啟動失敗: {e}[/red]")
+            print(f"❌ 啟動失敗: {e}")
 
 def main():
     """主函數"""
     try:
-        analyzer = IntelligentTargetAnalyzer()
+        analyzer = SimpleIntelligentAnalyzer()
         analyzer.display_banner()
         analyzer.main_menu()
     except KeyboardInterrupt:
-        print("\n[bold yellow]程式已中斷[/bold yellow]")
+        print("\n程式已中斷")
     except Exception as e:
-        print(f"[red]❌ 程式錯誤: {e}[/red]")
+        print(f"❌ 程式錯誤: {e}")
 
 if __name__ == "__main__":
     main()

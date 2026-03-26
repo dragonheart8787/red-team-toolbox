@@ -71,7 +71,7 @@ python crto_ai_assistant.py
 
 **檢測內容:**
 - 缺失的安全標頭
-- 伺服器信息洩露
+- 伺服器資訊洩露
 - 常見漏洞模式
 - 技術棧識別
 
@@ -82,7 +82,7 @@ python crto_ai_assistant.py
 ```
 
 ### 3. 域枚舉 (T1087)
-**用途:** 收集Active Directory環境信息
+**用途:** 收集Active Directory環境資訊
 
 **枚舉內容:**
 - DNS記錄查詢
@@ -210,13 +210,13 @@ request_delay = 0.05
 3. **憑證測試**
    ```bash
    # 弱憑證檢測
-   選擇功能: 5 → 輸入服務信息
+   選擇功能: 5 → 輸入服務資訊
    ```
 
 #### 後利用階段 (45-60分鐘)
 1. **域枚舉**
    ```bash
-   # AD信息收集
+   # AD資訊收集
    選擇功能: 3 → 輸入域名
    ```
 
@@ -295,7 +295,7 @@ Get-WmiObject -Class Win32_ComputerSystem
 
 ### 2. 擴展目標分析
 ```python
-# 分析目標信息
+# 分析目標資訊
 target_data = {
     'open_ports': [{'port': 80, 'service': 'HTTP'}],
     'web_info': {'cms': 'WordPress', 'version': '5.8'}

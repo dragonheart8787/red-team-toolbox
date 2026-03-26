@@ -176,7 +176,7 @@ class OutputAnalyzer:
             if not line:
                 continue
             
-            # 過濾掉開頭和結尾的摘要信息
+            # 過濾掉開頭和結尾的摘要資訊
             if line.startswith("Volume in drive") or \
                line.startswith("Volume Serial Number") or \
                line.startswith("Directory of") or \
@@ -264,7 +264,7 @@ class OutputAnalyzer:
         """
         connections = []
         lines = output.strip().split('\n')
-        # 尋找包含連接信息的行 (通常在第二個 ------ 分隔符之後)
+        # 尋找包含連接資訊的行 (通常在第二個 ------ 分隔符之後)
         start_parsing = False
         for line in lines:
             if start_parsing and line.strip() and not line.startswith("Proto"): # 跳過標頭
@@ -289,7 +289,7 @@ class OutputAnalyzer:
         """
         processes = []
         lines = output.strip().split('\n')
-        # 查找包含進程信息的行
+        # 查找包含進程資訊的行
         start_parsing = False
         for line in lines:
             if "=========" in line and not start_parsing: # 找到分隔線開始解析
@@ -544,7 +544,7 @@ class CRTORedTeamAssistant:
         # 偵察功能
         table.add_row("1", "🔍 網路偵察", "端口掃描、服務枚舉", "T1046")
         table.add_row("2", "🌐 Web應用掃描", "Web漏洞檢測", "T1190")
-        table.add_row("3", "📋 域枚舉", "AD環境信息收集", "T1087")
+        table.add_row("3", "📋 域枚舉", "AD環境資訊收集", "T1087")
         
         # 初始訪問
         table.add_row("4", "🎯 漏洞利用", "已知漏洞利用", "T1190")
@@ -1619,19 +1619,19 @@ class NetworkScanner:
 class OSINTAnalyzer:
     """
     公開來源情報分析器 v1.0
-    專注於被動信息收集
+    專注於被動資訊收集
     """
     def __init__(self):
         self.console = Console()
 
     def get_whois_info(self, domain: str) -> Optional[Dict[str, Any]]:
         """
-        獲取並解析指定域名的 Whois 信息。
+        獲取並解析指定域名的 Whois 資訊。
 
         :param domain: 目標域名
-        :return: 包含 Whois 信息的字典，或在失敗時返回 None
+        :return: 包含 Whois 資訊的字典，或在失敗時返回 None
         """
-        self.console.print(f"\n[bold blue]🔍 正在查詢 {domain} 的 Whois 信息...[/bold blue]")
+        self.console.print(f"\n[bold blue]🔍 正在查詢 {domain} 的 Whois 資訊...[/bold blue]")
         try:
             import whois
             w = whois.whois(domain)
@@ -1647,7 +1647,7 @@ class OSINTAnalyzer:
                 self.console.print(f"[yellow]⚠️ 未找到 {domain} 的 Whois 記錄。可能是新域名或受隱私保護。[/yellow]")
                 return None
             
-            self.console.print(f"[green]✅ Whois 信息查詢成功。[/green]")
+            self.console.print(f"[green]✅ Whois 資訊查詢成功。[/green]")
             return dict(w)
         except ImportError:
             self.console.print("[bold red]❌ 錯誤: `python-whois` 模組未安裝。請執行 `pip install python-whois`。[/bold red]")
@@ -1689,12 +1689,12 @@ class OSINTAnalyzer:
 
     def get_ssl_cert_info(self, domain: str) -> Optional[Dict[str, Any]]:
         """
-        獲取並解析遠程主機的 SSL/TLS 憑證信息。
+        獲取並解析遠程主機的 SSL/TLS 憑證資訊。
 
         :param domain: 目標域名或主機
-        :return: 包含憑證信息的字典，或在失敗時返回 None
+        :return: 包含憑證資訊的字典，或在失敗時返回 None
         """
-        self.console.print(f"\n[bold blue]🔍 正在獲取 {domain}:443 的 SSL 憑證信息...[/bold blue]")
+        self.console.print(f"\n[bold blue]🔍 正在獲取 {domain}:443 的 SSL 憑證資訊...[/bold blue]")
         try:
             import ssl
             context = ssl.create_default_context()
@@ -1716,7 +1716,7 @@ class OSINTAnalyzer:
                 'valid_until': cert.get('notAfter'),
                 'subject_alt_name': [item for t, item in cert.get('subjectAltName', [])]
             }
-            self.console.print(f"[green]✅ SSL 憑證信息獲取成功。[/green]")
+            self.console.print(f"[green]✅ SSL 憑證資訊獲取成功。[/green]")
             return cert_info
         except ImportError:
             # 雖然 ssl 是標準庫，但以防萬一
@@ -2081,10 +2081,10 @@ class WebAnalyzer:
 
     def extract_sensitive_info(self, url: str) -> Dict[str, List[str]]:
         """
-        從單個 URL 的響應內容中提取敏感信息。
+        從單個 URL 的響應內容中提取敏感資訊。
 
         :param url: 目標 URL
-        :return: 包含各類敏感信息的字典
+        :return: 包含各類敏感資訊的字典
         """
         self.console.print(f"\n[bold yellow]🔍 開始從 {url} 提取敏感資訊...[/bold yellow]")
         info = {
@@ -2182,7 +2182,7 @@ class WebAnalyzer:
         return found_shells
 
     def analyze_target(self, url):
-        """分析Web目標的基礎信息 (例如 Headers)"""
+        """分析Web目標的基礎資訊 (例如 Headers)"""
         results = []
         
         try:
@@ -2228,7 +2228,7 @@ class WebAnalyzer:
                     'timestamp': datetime.now().isoformat()
                 })
         
-        # 檢查服務器信息洩露
+        # 檢查服務器資訊洩露
         if 'Server' in headers:
             findings.append({
                 'finding': f'Server information disclosed: {headers["Server"]}',
@@ -2971,12 +2971,12 @@ class InternalRecon:
         )
     def get_systeminfo_cmd(self) -> dict:
         """
-        獲取目標系統的詳細信息。
+        獲取目標系統的詳細資訊。
         """
         return self._generate_command_info(
             command="systeminfo",
-            title="獲取系統信息",
-            description="systeminfo 提供目標系統的詳細配置信息，包括操作系統版本、補丁、熱修復等。"
+            title="獲取系統資訊",
+            description="systeminfo 提供目標系統的詳細配置資訊，包括操作系統版本、補丁、熱修復等。"
         )
 
     def get_whoami_priv_cmd(self) -> dict:
@@ -2990,11 +2990,11 @@ class InternalRecon:
         )
     def get_netstat_cmd(self) -> dict:
         """
-        獲取目標主機的網絡連接和監聽端口信息。
+        獲取目標主機的網絡連接和監聽端口資訊。
         """
         return self._generate_command_info(
             command="netstat -ano",
-            title="獲取網絡連接信息",
+            title="獲取網絡連接資訊",
             description="netstat -ano 顯示所有活躍的 TCP 連接、UDP 端口以及它們所屬的進程 ID (PID)。"
         )
     def get_tasklist_cmd(self) -> dict:
@@ -3008,12 +3008,12 @@ class InternalRecon:
         )
     def get_service_config_cmd(self, service_name: str) -> dict:
         """
-        獲取指定服務的配置信息。
+        獲取指定服務的配置資訊。
         """
         return self._generate_command_info(
             command=f"sc qc {service_name}",
-            title="獲取服務配置信息",
-            description=f"sc qc {service_name} 顯示指定服務的配置信息。"
+            title="獲取服務配置資訊",
+            description=f"sc qc {service_name} 顯示指定服務的配置資訊。"
         )
 class Evasion:
     """
@@ -3263,7 +3263,7 @@ class OutputAnalyzer:
             if not line:
                 continue
             
-            # 過濾掉開頭和結尾的摘要信息
+            # 過濾掉開頭和結尾的摘要資訊
             if line.startswith("Volume in drive") or \
                line.startswith("Volume Serial Number") or \
                line.startswith("Directory of") or \
@@ -3520,7 +3520,7 @@ class CRTORedTeamAssistant:
         # 偵察功能
         table.add_row("1", "🔍 網路偵察", "端口掃描、服務枚舉", "T1046")
         table.add_row("2", "🌐 Web應用掃描", "Web漏洞檢測", "T1190")
-        table.add_row("3", "📋 域枚舉", "AD環境信息收集", "T1087")
+        table.add_row("3", "📋 域枚舉", "AD環境資訊收集", "T1087")
         
         # 初始訪問
         table.add_row("4", "🎯 漏洞利用", "已知漏洞利用", "T1190")
@@ -4067,7 +4067,7 @@ class CRTORedTeamAssistant:
                     command_executed = cmd_info['command']
                     command_output = self.c2_client.send_command(command_executed)
                     if command_output:
-                        self.attack_state.add_finding("service_config", {"service_name": service_name, "config": command_output}, f"獲取服務 '{service_name}' 的配置信息", host=self.attack_state.target_ip)
+                        self.attack_state.add_finding("service_config", {"service_name": service_name, "config": command_output}, f"獲取服務 '{service_name}' 的配置資訊", host=self.attack_state.target_ip)
                         command_success = True
                     else:
                         error_message = "未收到命令輸出。"
@@ -4549,19 +4549,19 @@ class NetworkScanner:
 class OSINTAnalyzer:
     """
     公開來源情報分析器 v1.0
-    專注於被動信息收集
+    專注於被動資訊收集
     """
     def __init__(self):
         self.console = Console()
 
     def get_whois_info(self, domain: str) -> Optional[Dict[str, Any]]:
         """
-        獲取並解析指定域名的 Whois 信息。
+        獲取並解析指定域名的 Whois 資訊。
 
         :param domain: 目標域名
-        :return: 包含 Whois 信息的字典，或在失敗時返回 None
+        :return: 包含 Whois 資訊的字典，或在失敗時返回 None
         """
-        self.console.print(f"\n[bold blue]🔍 正在查詢 {domain} 的 Whois 信息...[/bold blue]")
+        self.console.print(f"\n[bold blue]🔍 正在查詢 {domain} 的 Whois 資訊...[/bold blue]")
         try:
             import whois
             w = whois.whois(domain)
@@ -4577,7 +4577,7 @@ class OSINTAnalyzer:
                 self.console.print(f"[yellow]⚠️ 未找到 {domain} 的 Whois 記錄。可能是新域名或受隱私保護。[/yellow]")
                 return None
             
-            self.console.print(f"[green]✅ Whois 信息查詢成功。[/green]")
+            self.console.print(f"[green]✅ Whois 資訊查詢成功。[/green]")
             return dict(w)
         except ImportError:
             self.console.print("[bold red]❌ 錯誤: `python-whois` 模組未安裝。請執行 `pip install python-whois`。[/bold red]")
@@ -4619,12 +4619,12 @@ class OSINTAnalyzer:
 
     def get_ssl_cert_info(self, domain: str) -> Optional[Dict[str, Any]]:
         """
-        獲取並解析遠程主機的 SSL/TLS 憑證信息。
+        獲取並解析遠程主機的 SSL/TLS 憑證資訊。
 
         :param domain: 目標域名或主機
-        :return: 包含憑證信息的字典，或在失敗時返回 None
+        :return: 包含憑證資訊的字典，或在失敗時返回 None
         """
-        self.console.print(f"\n[bold blue]🔍 正在獲取 {domain}:443 的 SSL 憑證信息...[/bold blue]")
+        self.console.print(f"\n[bold blue]🔍 正在獲取 {domain}:443 的 SSL 憑證資訊...[/bold blue]")
         try:
             import ssl
             context = ssl.create_default_context()
@@ -4646,7 +4646,7 @@ class OSINTAnalyzer:
                 'valid_until': cert.get('notAfter'),
                 'subject_alt_name': [item for t, item in cert.get('subjectAltName', [])]
             }
-            self.console.print(f"[green]✅ SSL 憑證信息獲取成功。[/green]")
+            self.console.print(f"[green]✅ SSL 憑證資訊獲取成功。[/green]")
             return cert_info
         except ImportError:
             # 雖然 ssl 是標準庫，但以防萬一
@@ -5011,10 +5011,10 @@ class WebAnalyzer:
 
     def extract_sensitive_info(self, url: str) -> Dict[str, List[str]]:
         """
-        從單個 URL 的響應內容中提取敏感信息。
+        從單個 URL 的響應內容中提取敏感資訊。
 
         :param url: 目標 URL
-        :return: 包含各類敏感信息的字典
+        :return: 包含各類敏感資訊的字典
         """
         self.console.print(f"\n[bold yellow]🔍 開始從 {url} 提取敏感資訊...[/bold yellow]")
         info = {
@@ -5112,7 +5112,7 @@ class WebAnalyzer:
         return found_shells
 
     def analyze_target(self, url):
-        """分析Web目標的基礎信息 (例如 Headers)"""
+        """分析Web目標的基礎資訊 (例如 Headers)"""
         results = []
         
         try:
@@ -5158,7 +5158,7 @@ class WebAnalyzer:
                     'timestamp': datetime.now().isoformat()
                 })
         
-        # 檢查服務器信息洩露
+        # 檢查服務器資訊洩露
         if 'Server' in headers:
             findings.append({
                 'finding': f'Server information disclosed: {headers["Server"]}',
@@ -6160,7 +6160,7 @@ class OutputAnalyzer:
             if not line:
                 continue
             
-            # 過濾掉開頭和結尾的摘要信息
+            # 過濾掉開頭和結尾的摘要資訊
             if line.startswith("Volume in drive") or \
                line.startswith("Volume Serial Number") or \
                line.startswith("Directory of") or \
@@ -6417,7 +6417,7 @@ class CRTORedTeamAssistant:
         # 偵察功能
         table.add_row("1", "🔍 網路偵察", "端口掃描、服務枚舉", "T1046")
         table.add_row("2", "🌐 Web應用掃描", "Web漏洞檢測", "T1190")
-        table.add_row("3", "📋 域枚舉", "AD環境信息收集", "T1087")
+        table.add_row("3", "📋 域枚舉", "AD環境資訊收集", "T1087")
         
         # 初始訪問
         table.add_row("4", "🎯 漏洞利用", "已知漏洞利用", "T1190")

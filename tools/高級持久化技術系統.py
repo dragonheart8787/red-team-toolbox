@@ -981,7 +981,7 @@ def main():
     """主函數"""
     system = AdvancedPersistenceSystem()
     
-    # 示例目標信息
+    # 示例目標資訊
     target_info = {
         'os': 'Windows',
         'is_administrator': True,

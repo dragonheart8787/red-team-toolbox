@@ -862,7 +862,7 @@ class ProfessionalRedTeamReportGenerator:
             table.add_column("數量", style="green")
             table.add_column("詳情", style="yellow")
             
-            # 添加統計信息
+            # 添加統計資訊
             findings = report_data.get('findings', [])
             critical_count = len([f for f in findings if f.get('severity') == 'Critical'])
             high_count = len([f for f in findings if f.get('severity') == 'High'])

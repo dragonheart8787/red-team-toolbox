@@ -285,7 +285,7 @@ class ToolVerifier:
             table.add_column("工具名稱", style="cyan")
             table.add_column("描述", style="green")
             table.add_column("狀態", style="yellow")
-            table.add_column("詳細信息", style="white")
+            table.add_column("詳細資訊", style="white")
             
             for tool_key, result in tools:
                 status_style = "green" if result['installed'] else "red"

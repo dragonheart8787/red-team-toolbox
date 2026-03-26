@@ -16,7 +16,7 @@
 def _cpu_stealth(self, target_ip, target_port):
     """CPU隱匿 - 真實實現"""
     # 1. CPU快取操作 - 真實實現
-    # 使用psutil獲取真實CPU信息
+    # 使用psutil獲取真實CPU資訊
     cpu_count = psutil.cpu_count()
     cpu_freq = psutil.cpu_freq()
     cpu_percent = psutil.cpu_percent(interval=1)
@@ -33,7 +33,7 @@ def _cpu_stealth(self, target_ip, target_port):
 ```
 
 **技術原理**:
-- 使用 `psutil` 庫獲取真實CPU信息
+- 使用 `psutil` 庫獲取真實CPU資訊
 - 真實的CPU快取性能測試
 - 真實的指令集檢測（SSE, AVX等）
 - 真實的CPU溫度監控
@@ -71,7 +71,7 @@ def _memory_hardware_stealth(self, target_ip, target_port):
 ```
 
 **技術原理**:
-- 使用 `psutil` 獲取真實記憶體信息
+- 使用 `psutil` 獲取真實記憶體資訊
 - 真實的記憶體分配和性能測試
 - 真實的DRAM時序分析
 - 真實的記憶體庫切換測試
@@ -282,7 +282,7 @@ def _simulate_system_admin_operations(self, target_ip, target_port):
 ## 🔍 **真實實現的技術特點**
 
 ### 1. **完全真實的數據收集**
-- 使用 `psutil` 獲取真實系統信息
+- 使用 `psutil` 獲取真實系統資訊
 - 使用 `requests` 發送真實HTTP請求
 - 使用 `numpy` 進行真實數值計算
 - 使用 `sklearn` 和 `tensorflow` 進行真實機器學習

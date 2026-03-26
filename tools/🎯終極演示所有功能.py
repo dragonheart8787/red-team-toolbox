@@ -235,7 +235,7 @@ class UltimatePentagonDemo:
             for key, system in self.attack_systems.items():
                 if system['capability'] == capability and os.path.exists(system['file']):
                     print(f"\n⚡ 自動啟動: {system['name']}")
-                    time.sleep(2)  # 給用戶時間看到信息
+                    time.sleep(2)  # 給用戶時間看到資訊
                     
                     # 注意：實際環境中可能需要用戶交互
                     print(f"📋 模擬執行: {system['name']}")

@@ -364,7 +364,7 @@ function scan_network(network_prefix):
 階段2：端口掃描
 • 掃描端口：21, 22, 23, 80, 443, 445, 3128, 3306, 8080, 8443
 • 服務識別：自動識別常見服務
-• Banner抓取：獲取服務版本信息
+• Banner抓取：獲取服務版本資訊
 
 階段3：Web漏洞檢測（如果發現Web服務）
 • robots.txt檢測
@@ -452,7 +452,7 @@ python simple_manual_test.py 192.168.56.101 --ports 1-65535 --timeout 5
 標準輸出：
 • 實時進度顯示
 • 彩色輸出（如果終端支持）
-• 詳細的錯誤信息
+• 詳細的錯誤資訊
 
 文件輸出：
 • JSON報告：test_report_*.json
@@ -698,7 +698,7 @@ def scan_network(network_prefix="192.168.56"):
 適用：批處理腳本
 
 方法3：Nmap集成（可選）
-優點：功能強大、信息詳細
+優點：功能強大、資訊詳細
 缺點：需要額外安裝
 適用：深度掃描
 

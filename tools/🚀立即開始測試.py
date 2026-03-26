@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-🚀 立即开始测试 - 一键启动测试环境并攻击
+🚀 立即開始測試 - 一键啟動測試環境并攻擊
 """
 
 import os
@@ -17,11 +17,11 @@ from rich.prompt import Confirm, Prompt
 console = Console()
 
 def check_docker():
-    """检查Docker是否安装"""
+    """检查Docker是否安裝"""
     try:
         result = subprocess.run("docker --version", shell=True, capture_output=True, text=True, timeout=5)
         if result.returncode == 0:
-            console.print(f"[green]✅ Docker已安装: {result.stdout.strip()}[/green]")
+            console.print(f"[green]✅ Docker已安裝: {result.stdout.strip()}[/green]")
             return True
         return False
     except:
@@ -40,8 +40,8 @@ def check_port_open(port):
         return False
 
 def start_dvwa():
-    """启动DVWA"""
-    console.print("\n[cyan]🐳 正在启动 DVWA 容器...[/cyan]")
+    """啟動DVWA"""
+    console.print("\n[cyan]🐳 正在啟動 DVWA 容器...[/cyan]")
     
     # 检查80端口
     if check_port_open(80):
@@ -53,32 +53,32 @@ def start_dvwa():
         cmd = "docker run -d -p 80:80 --name dvwa_test vulnerables/web-dvwa"
     
     try:
-        console.print("[yellow]正在拉取Docker镜像（首次运行需要1-2分钟）...[/yellow]")
+        console.print("[yellow]正在拉取Docker镜像（首次運行需要1-2分钟）...[/yellow]")
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=300)
         
         if result.returncode == 0:
-            console.print("[green]✅ DVWA 已成功启动！[/green]")
-            console.print(f"[cyan]访问地址: http://localhost:{port if port != 80 else ''}[/cyan]")
+            console.print("[green]✅ DVWA 已成功啟動！[/green]")
+            console.print(f"[cyan]訪問地址: http://localhost:{port if port != 80 else ''}[/cyan]")
             console.print("[cyan]默认账号: admin / password[/cyan]")
             
-            # 等待容器完全启动
-            console.print("\n[yellow]等待容器完全启动...[/yellow]")
+            # 等待容器完全啟動
+            console.print("\n[yellow]等待容器完全啟動...[/yellow]")
             for i in range(5, 0, -1):
                 console.print(f"[dim]{i}秒...[/dim]")
                 time.sleep(1)
             
             return port
         else:
-            # 可能容器已存在，尝试启动
-            console.print("[yellow]容器可能已存在，尝试启动...[/yellow]")
+            # 可能容器已存在，尝试啟動
+            console.print("[yellow]容器可能已存在，尝试啟動...[/yellow]")
             subprocess.run("docker start dvwa_test", shell=True, capture_output=True)
             time.sleep(3)
             return port
     except subprocess.TimeoutExpired:
-        console.print("[yellow]⚠️ Docker拉取超时，但容器可能正在后台启动[/yellow]")
+        console.print("[yellow]⚠️ Docker拉取超时，但容器可能正在后台啟動[/yellow]")
         return port
     except Exception as e:
-        console.print(f"[red]❌ 启动失败: {e}[/red]")
+        console.print(f"[red]❌ 啟動失敗: {e}[/red]")
         return None
 
 def open_browser(port):
@@ -90,14 +90,14 @@ def open_browser(port):
         console.print("[green]✅ 浏览器已打开[/green]")
         return True
     except:
-        console.print(f"[yellow]⚠️ 请手动访问: {url}[/yellow]")
+        console.print(f"[yellow]⚠️ 请手动訪問: {url}[/yellow]")
         return False
 
 def run_htb_attack(target_host):
-    """运行HTB攻击"""
-    console.print("\n[bold cyan]🎯 准备启动 HTB 自动攻击工具...[/bold cyan]")
+    """運行HTB攻擊"""
+    console.print("\n[bold cyan]🎯 准备啟動 HTB 自動攻擊工具...[/bold cyan]")
     
-    # 创建临时攻击脚本
+    # 创建临时攻擊腳本
     attack_script = """
 import sys
 sys.path.insert(0, '.')
@@ -106,21 +106,21 @@ from rich.console import Console
 console = Console()
 
 try:
-    console.print("[bold cyan]🎯 启动 HTB 自动攻击工具[/bold cyan]\\n")
+    console.print("[bold cyan]🎯 啟動 HTB 自動攻擊工具[/bold cyan]\\n")
     
     from crto_red_team_assistant import HTBAutoAttacker
     
-    console.print(f"[yellow]目标: {target}[/yellow]")
-    console.print("[yellow]模式: 快速攻击[/yellow]\\n")
+    console.print(f"[yellow]目標: {target}[/yellow]")
+    console.print("[yellow]模式: 快速攻擊[/yellow]\\n")
     
     attacker = HTBAutoAttacker("{target}", "1")
     attacker.execute_full_attack_chain()
     
 except ImportError as e:
-    console.print(f"[red]❌ 导入失败: {{e}}[/red]")
-    console.print("[yellow]提示: 请确保在正确的目录下运行[/yellow]")
+    console.print(f"[red]❌ 导入失敗: {{e}}[/red]")
+    console.print("[yellow]提示: 请确保在正确的目录下運行[/yellow]")
 except Exception as e:
-    console.print(f"[red]❌ 攻击失败: {{e}}[/red]")
+    console.print(f"[red]❌ 攻擊失敗: {{e}}[/red]")
     import traceback
     traceback.print_exc()
 """.replace("{target}", target_host)
@@ -128,18 +128,18 @@ except Exception as e:
     with open("temp_quick_attack.py", "w", encoding="utf-8") as f:
         f.write(attack_script)
     
-    console.print("[green]✅ 攻击脚本已生成: temp_quick_attack.py[/green]")
+    console.print("[green]✅ 攻擊腳本已生成: temp_quick_attack.py[/green]")
     console.print("\n[bold yellow]─────────────────────────────────────[/bold yellow]")
-    console.print("[bold cyan]开始自动攻击...[/bold cyan]")
+    console.print("[bold cyan]開始自動攻擊...[/bold cyan]")
     console.print("[bold yellow]─────────────────────────────────────[/bold yellow]\n")
     
     try:
-        # 运行攻击脚本
+        # 運行攻擊腳本
         subprocess.run([sys.executable, "temp_quick_attack.py"])
     except KeyboardInterrupt:
-        console.print("\n[yellow]⚠️ 攻击被用户中断[/yellow]")
+        console.print("\n[yellow]⚠️ 攻擊被用户中断[/yellow]")
     except Exception as e:
-        console.print(f"\n[red]❌ 执行失败: {e}[/red]")
+        console.print(f"\n[red]❌ 執行失敗: {e}[/red]")
     finally:
         # 清理临时文件
         try:
@@ -148,21 +148,21 @@ except Exception as e:
             pass
 
 def quick_test_without_docker():
-    """无Docker的快速测试"""
+    """无Docker的快速測試"""
     console.print("\n[cyan]没有Docker？没关系！[/cyan]")
     console.print("[yellow]您可以选择以下方式：[/yellow]\n")
     
-    console.print("1. [cyan]安装Docker (推荐)[/cyan]")
+    console.print("1. [cyan]安裝Docker (推荐)[/cyan]")
     console.print("   Windows: https://www.docker.com/products/docker-desktop")
-    console.print("   安装后重新运行此脚本\n")
+    console.print("   安裝后重新運行此腳本\n")
     
     console.print("2. [cyan]使用在线平台[/cyan]")
     console.print("   • TryHackMe: https://tryhackme.com (免费)")
     console.print("   • HackTheBox: https://www.hackthebox.com (部分免费)\n")
     
-    console.print("3. [cyan]测试远程目标[/cyan]")
-    if Confirm.ask("   是否有远程测试目标?"):
-        target = Prompt.ask("   [yellow]请输入目标IP[/yellow]")
+    console.print("3. [cyan]測試远程目標[/cyan]")
+    if Confirm.ask("   是否有远程測試目標?"):
+        target = Prompt.ask("   [yellow]请輸入目標IP[/yellow]")
         if target:
             run_htb_attack(target)
 
@@ -170,30 +170,30 @@ def main():
     """主函数"""
     console.clear()
     console.print(Panel.fit(
-        "[bold green]🚀 立即开始测试[/bold green]\n"
-        "[cyan]自动启动测试环境并进行攻击[/cyan]\n"
-        "[yellow]完全自动化 • 一键完成[/yellow]",
+        "[bold green]🚀 立即開始測試[/bold green]\n"
+        "[cyan]自動啟動測試環境并进行攻擊[/cyan]\n"
+        "[yellow]完全自動化 • 一键完成[/yellow]",
         border_style="green"
     ))
     
-    console.print("\n[bold cyan]步骤 1/3: 环境检查[/bold cyan]")
+    console.print("\n[bold cyan]步骤 1/3: 環境检查[/bold cyan]")
     console.print("─" * 60)
     
     # 检查Docker
     has_docker = check_docker()
     
     if not has_docker:
-        console.print("[yellow]⚠️ 未检测到Docker[/yellow]")
+        console.print("[yellow]⚠️ 未檢測到Docker[/yellow]")
         quick_test_without_docker()
         return
     
-    console.print("\n[bold cyan]步骤 2/3: 启动测试环境[/bold cyan]")
+    console.print("\n[bold cyan]步骤 2/3: 啟動測試環境[/bold cyan]")
     console.print("─" * 60)
     
-    # 检查是否已有环境在运行
+    # 检查是否已有環境在運行
     if check_port_open(80):
-        console.print("[green]✅ 检测到本地80端口已有服务运行[/green]")
-        if Confirm.ask("是否直接测试 localhost?", default=True):
+        console.print("[green]✅ 檢測到本地80端口已有服务運行[/green]")
+        if Confirm.ask("是否直接測試 localhost?", default=True):
             target = "localhost"
             port = 80
         else:
@@ -202,39 +202,39 @@ def main():
                 return
             target = "localhost" if port == 80 else f"localhost"
     else:
-        # 启动DVWA
+        # 啟動DVWA
         port = start_dvwa()
         if not port:
-            console.print("[red]❌ 无法启动测试环境[/red]")
+            console.print("[red]❌ 无法啟動測試環境[/red]")
             return
         target = "localhost"
     
     # 打开浏览器
-    if Confirm.ask("\n是否在浏览器中打开测试环境?", default=True):
+    if Confirm.ask("\n是否在浏览器中打开測試環境?", default=True):
         open_browser(port)
         console.print("\n[bold yellow]提示:[/bold yellow]")
         console.print("  1. 使用账号 [cyan]admin[/cyan] / [cyan]password[/cyan] 登录")
         console.print("  2. 点击 [cyan]Create / Reset Database[/cyan]")
-        console.print("  3. 设置安全级别为 [cyan]Low[/cyan]")
+        console.print("  3. 設置安全級別为 [cyan]Low[/cyan]")
         console.print("\n[dim]按 Enter 继续到下一步...[/dim]")
         input()
     
-    console.print("\n[bold cyan]步骤 3/3: 启动自动攻击[/bold cyan]")
+    console.print("\n[bold cyan]步骤 3/3: 啟動自動攻擊[/bold cyan]")
     console.print("─" * 60)
     
-    if Confirm.ask("是否使用 HTB 工具自动攻击测试环境?", default=True):
+    if Confirm.ask("是否使用 HTB 工具自動攻擊測試環境?", default=True):
         run_htb_attack(target)
     else:
-        console.print("\n[cyan]您可以手动测试环境：[/cyan]")
-        console.print(f"  访问: http://{target if port == 80 else target + ':' + str(port)}")
+        console.print("\n[cyan]您可以手动測試環境：[/cyan]")
+        console.print(f"  訪問: http://{target if port == 80 else target + ':' + str(port)}")
         console.print(f"  账号: admin / password")
-        console.print("\n[cyan]或稍后运行 HTB 工具：[/cyan]")
+        console.print("\n[cyan]或稍后運行 HTB 工具：[/cyan]")
         console.print("  python crto_red_team_assistant.py")
-        console.print("  选择 14 (HTB自动攻击)")
-        console.print(f"  输入: {target}")
+        console.print("  选择 14 (HTB自動攻擊)")
+        console.print(f"  輸入: {target}")
     
     console.print("\n[bold green]═══════════════════════════════════════[/bold green]")
-    console.print("[bold green]🎉 测试完成！[/bold green]")
+    console.print("[bold green]🎉 測試完成！[/bold green]")
     console.print("[bold green]═══════════════════════════════════════[/bold green]")
     
     # 清理说明
@@ -249,7 +249,7 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         console.print("\n[yellow]⚠️ 程序被用户中断[/yellow]")
     except Exception as e:
-        console.print(f"\n[red]❌ 错误: {e}[/red]")
+        console.print(f"\n[red]❌ 錯誤: {e}[/red]")
         import traceback
         traceback.print_exc()
 

@@ -181,7 +181,7 @@ class FileOrganizer:
                 readme_content += "\n"
         
         readme_content += f"""
-## 📊 統計信息
+## 📊 統計資訊
 
 - **總檔案數**: {sum(len(files) for files in file_categories.values())}
 - **整理時間**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}

@@ -61,7 +61,7 @@ class RealPenetrationSystem:
         print(f"🎯 目標: HTB考試環境")
         
     def input_target(self):
-        """輸入目標信息"""
+        """輸入目標資訊"""
         print(f"\n🎯 輸入攻擊目標")
         print("=" * 50)
         
@@ -208,7 +208,7 @@ class RealPenetrationSystem:
                 # 執行命令
                 stdin, stdout, stderr = ssh.exec_command('id')
                 result = stdout.read().decode().strip()
-                print(f"🔍 用戶信息: {result}")
+                print(f"🔍 用戶資訊: {result}")
                 
                 # 嘗試獲取shell
                 shell = ssh.invoke_shell()

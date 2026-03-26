@@ -263,7 +263,7 @@
 
 步驟2: 快速測試
   □ 運行: 快速開始.bat
-  □ 獲取IP和基本信息
+  □ 獲取IP和基本資訊
 
 步驟3: 深入測試
   □ 運行: python simple_manual_test.py <IP>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-📥 快速访问靶机下载页面
+📥 快速訪問靶機下載页面
 Quick Access to Vulnerable Machine Downloads
 """
 
@@ -14,8 +14,8 @@ console = Console()
 
 def main():
     console.print(Panel.fit(
-        "[bold cyan]📥 VulnHub 靶机快速下载[/bold cyan]\n"
-        "[yellow]选择靶机，自动打开下载页面[/yellow]",
+        "[bold cyan]📥 VulnHub 靶機快速下載[/bold cyan]\n"
+        "[yellow]选择靶機，自動打开下載页面[/yellow]",
         border_style="cyan"
     ))
     
@@ -62,16 +62,16 @@ def main():
         }
     }
     
-    table = Table(title="🎯 推荐靶机")
+    table = Table(title="🎯 推荐靶機")
     table.add_column("编号", justify="center", style="cyan", width=6)
-    table.add_column("靶机名称", style="yellow", width=30)
+    table.add_column("靶機名称", style="yellow", width=30)
     table.add_column("难度", justify="center", style="magenta", width=15)
     
     for num, machine in machines.items():
         table.add_row(num, machine["name"], machine["difficulty"])
     
     console.print(table)
-    console.print("\n[cyan]提示：选择后会在浏览器中打开下载页面[/cyan]")
+    console.print("\n[cyan]提示：选择后会在浏览器中打开下載页面[/cyan]")
     
     choice = console.input("\n[yellow]请选择 [1-8] 或 0 退出: [/yellow]").strip()
     
@@ -86,14 +86,14 @@ def main():
         
         webbrowser.open(machine["url"])
         
-        console.print("[cyan]下载提示：[/cyan]")
+        console.print("[cyan]下載提示：[/cyan]")
         console.print("1. 点击页面上的 Download 按钮")
         console.print("2. 选择一个 Mirror（镜像源）")
-        console.print("3. 下载 .ova 或 .7z 文件")
-        console.print("4. 下载完成后导入 VirtualBox\n")
+        console.print("3. 下載 .ova 或 .7z 文件")
+        console.print("4. 下載完成后导入 VirtualBox\n")
         
         console.print("[yellow]需要使用帮助？[/yellow]")
-        console.print("查看: ✅已验证-本地HTB级别靶机清单.txt\n")
+        console.print("查看: ✅已验证-本地HTB級別靶機清单.txt\n")
     else:
         console.print("[red]❌ 无效选择[/red]")
 
@@ -103,5 +103,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         console.print("\n[yellow]⚠️ 已取消[/yellow]")
     except Exception as e:
-        console.print(f"\n[red]❌ 错误: {e}[/red]")
+        console.print(f"\n[red]❌ 錯誤: {e}[/red]")
 

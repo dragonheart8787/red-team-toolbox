@@ -332,8 +332,8 @@ class SuperAutomatedLauncher:
                               font=('Arial', 16, 'bold'))
         title_label.pack(pady=10)
         
-        # 統計信息
-        stats_frame = tk.LabelFrame(parent, text="📊 統計信息", 
+        # 統計資訊
+        stats_frame = tk.LabelFrame(parent, text="📊 統計資訊", 
                                    bg='#000000', fg='#00ffff',
                                    font=('Arial', 12, 'bold'))
         stats_frame.pack(fill=tk.X, padx=10, pady=5)
@@ -529,7 +529,7 @@ class SuperAutomatedLauncher:
         if self.system_status['god_mode_active']:
             self.status_labels['god_status'].config(text="👑 上帝模式: 已激活", fg='#ff6600')
         
-        # 更新統計信息
+        # 更新統計資訊
         self.stats_labels['targets_found'].config(text=f"🎯 發現目標: {self.system_status['targets_discovered']}")
         self.stats_labels['attacks_launched'].config(text=f"🚀 發起攻擊: {self.system_status['attacks_launched']}")
         self.stats_labels['vulnerabilities_found'].config(text=f"🔍 發現漏洞: {self.system_status['vulnerabilities_found']}")
@@ -547,7 +547,7 @@ class SuperAutomatedLauncher:
         self.system_status['automation_running'] = True
         self.main_status_label.config(text="🚀 全自動模式已啟動", fg='#00ff00')
         
-        # 顯示啟動信息
+        # 顯示啟動資訊
         messagebox.showinfo("全自動模式", 
                            "🚀 全自動AI駭客系統已啟動！\n\n"
                            "系統將自動執行以下操作：\n"
